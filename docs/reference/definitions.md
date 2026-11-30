@@ -25,8 +25,10 @@ scale-`N+1` one, compatibly.
   no scaling function appears in its symbol, so it carries no regularity hypothesis and gives
   better rates.
 
-The revision uses both, and part of its work is saying precisely what each is good for. With
-re-centring the two are equivalent in rate, so the wavelet group's locality comes for free.
+The revision uses both, and part of its work is saying precisely what each is good for. The
+convergence of the Koo–Saleur approximants in the positive-energy representations is proved
+along the momentum-cutoff group only; the claim that with re-centring the two are equivalent in
+rate does not hold in general (see [status.md](status.md)).
 
 ## Re-centring (Remark 3.5)
 
@@ -64,6 +66,6 @@ point.
 ## Regularity (Definition 3.12)
 
 `s` is called `ρ`-regular when its Sobolev exponent exceeds `ρ`, strictly. This replaces the
-published article's unquantified "sufficiently regular". Four thresholds occur, needing orders
-3, 4, 7 and 9 respectively; see [notation.md](notation.md) for why there are two exponents in
+published article's unquantified "sufficiently regular". The hypotheses `σ_K > 1, 3/2, 2, 5/2, 3`
+occur, and they hold from orders 3, 4, 5, 7 and 9 respectively; see [notation.md](notation.md) for why there are two exponents in
 play and which is which.

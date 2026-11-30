@@ -12,11 +12,12 @@ abstract: >-
   recorded, among them an invalid domination step that recurs in three places, an
   error estimate that is infinite as stated in the Ramond sector, three unstated
   regularity thresholds of which the largest is K >= 9, and a normalisation that read
-  literally gives central charge (L/pi)^2. No theorem statement is affected. The
-  repository contains a revised manuscript repairing all eight and adding sharp rates,
-  Duhamel estimates, an unconditional proof of the Virasoro correlation-function
-  theorem via a scale-uniform energy bound, a reconstruction theorem for smeared
-  Koo-Saleur approximants and an explicit quantum-simulation error budget; a separate
+  literally gives central charge (L/pi)^2. An examination in November 2026 found
+  further defects, in the published article (among them the statements of its
+  Theorems A and C) and in the revision; the status page of the repository lists
+  them. The repository contains the revised manuscript, which is under correction,
+  with sharp one-particle rates, Duhamel estimates, a reconstruction theorem for smeared
+  Koo-Saleur approximants and a quantum-simulation error bound; a separate
   note showing that the obstruction to the Zini-Wang low-energy scaling limit is
   constancy of the GNS multiplicity rather than purity; and nineteen numpy scripts
   supporting every quoted number.

@@ -1,5 +1,11 @@
 # Osborne–Stottmeister — what else can be improved right now
 
+> **Note of 30 November 2026.** This file is kept as the record of 22 September 2026. An examination in
+> November 2026 found that several statements it records as proved or repaired are false or not proved
+> as stated, among them "Theorem 6.5 … now unconditional", Proposition 6.6 and the re-centred rate of
+> Remark 4.24. [`docs/reference/status.md`](docs/reference/status.md) lists them; where the two
+> disagree, the status page is right.
+
 Numbering is **v5**, as compiled in `build/free_fermion_cft_v5.aux`; the v4-to-v5 correspondence
 is tabulated in the "Numbering" note of `CHANGES-v4-to-v5.md`, to which "already done" refers.
 

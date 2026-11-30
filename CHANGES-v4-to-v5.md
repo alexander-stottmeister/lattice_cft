@@ -1,5 +1,11 @@
 # `free_fermion_cft_v4.tex` → `free_fermion_cft_v5.tex`
 
+> **Note of 30 November 2026.** This file is kept as the record of 22 September 2026. An examination in
+> November 2026 found that several statements it records as proved or repaired are false or not proved
+> as stated, among them "Theorem 6.5 … now unconditional", Proposition 6.6 and the re-centred rate of
+> Remark 4.24. [`docs/reference/status.md`](docs/reference/status.md) lists them; where the two
+> disagree, the status page is right.
+
 Revision implementing the eight findings of `critical-reread.pdf`. The source compiles clean
 (0 errors, 0 undefined references/citations; 97 pp vs. 72 pp).
 `diff_v4_v5.pdf` is a `latexdiff` rendering — deletions struck through in red, additions

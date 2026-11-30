@@ -1,5 +1,10 @@
 # A readable account of this repository, written by a council of four agents
 
+> **On hold since 30 November 2026.** The plan's first tier restates claims that have since been found
+> false ("the three theorems stand", "Theorem C is unconditional", "four thresholds"); see
+> [`docs/reference/status.md`](../docs/reference/status.md). The text below is the proposal of
+> 24 October 2026, unchanged.
+
 **Status: proposal of 24 October 2026, awaiting the decisions in Section 10. Nothing in it has
 been run.** The figure of Section 9 exists as a design prototype in `guide/figure1-prototype/`,
 which builds; everything else is a plan. Paths are relative to the repository root.
