@@ -187,6 +187,18 @@ corrected as follows.
   sentence added on essential self-adjointness on every core of the doubled Fock space; an inequality between
   two constants stated.
 
+An eighth reader then re-derived Theorem 6.1, Corollary 6.2, Proposition 6.3 and Remarks 4.34 to 4.36 and 6.4, which
+the seven had not covered, after version 5.2 had first been published on 1 December 2026. It found one gap and
+five imprecise places, corrected the same day:
+
+- **Corollary 4.31** had no proof and assumed a "sufficiently regular" scaling function. It is now stated for
+  K ≥ 5 along the momentum cutoff, with a proof; **Theorem 6.1(ii)** and **Theorem B**, which rest on it, name
+  that hypothesis.
+- **Theorem 6.1**: the uniformity in t is argued; the Majorana analogue is restricted to the families (i) and
+  (ii). **Theorem B**: total degree, M < N and the chirality of the current clause stated. **Remarks 4.35, 4.36,
+  6.4**: a lower bound attributed to the generator error, a bound that is not small said to be so, the lattice
+  state named.
+
 ## Part III. Outside the manuscript
 
 - `docs/reference/status.md` rewritten: what version 5.2 proves, what is wrong in the published article,

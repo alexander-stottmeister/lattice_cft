@@ -60,7 +60,9 @@ VERIFIED = {'lem:energybound1k', 'cor:viraesac', 'lem:duhamel', 'cor:KSunitaries
             'lem:stateconv', 'cor:stateconv', 'rem:zeromode', 'rem:normalisation', 'lem:convergence', 'cor:convergence',
             'def:regularity', 'rem:regularityvalues', 'lem:unifmaj', 'cor:unifmaj', 'thm:KSconv', 'rem:KSconvrate',
             'rem:duhamel1psmeared', 'lem:KSconvsmeared', 'rem:smearphase', 'thm:KSconvsmeared', 'lem:loopjackson',
-            'thm:KSreconstruction'}
+            'thm:KSreconstruction',
+            'thm:corapprox', 'thm:B', 'cor:corapprox', 'prop:corapproxrate', 'rem:simulationbudget', 'rem:stateapprox',
+            'rem:timeerror', 'rem:conformalerror'}
 
 CURATED = {
  "def:convseq": ("Convergent sequences of observables between scales", "definition", "", ""),
@@ -115,7 +117,7 @@ CURATED = {
  "lem:loopjackson": ("A Jackson estimate for the loop renormalization group; the aliasing term is of order K - m", "proved", "jackson", "mp; audit: mp; verifier pending"),
  "thm:KSreconstruction": ("Reconstruction for every smooth loop, not only basic sequences, with its thresholds on K", "proved", "jackson", "mp; audit: mp; verifier pending"),
  "rem:reconstructionrate": ("The two-scale rate", "proved", "jackson", "mp; audit: mp; verifier pending"),
- "cor:KSconvbogsmeared": ("The smeared Bogoliubov transformations", "proved", "duhamel", "none on record"),
+ "cor:KSconvbogsmeared": ("The smeared Bogoliubov transformations along the momentum cutoff, for K >= 5 (hypothesis and proof added on 1 December 2026)", "proved", "duhamel", "supervising session; audit: verifier (1 Dec 2026)"),
  "rem:errorrates": ("The rate at nonzero mode is not an artefact of the estimate", "numerical", "rates", "mp; audit: mp; verifier pending"),
  "rem:noquotient": ("Why the supremum must be taken with care: the step Finding 1 shows to be false", "proved", "shat", "none on record"),
  "rem:stateapprox": ("Simulating the theory: what the scale and the resolution mean in qubits", "proved", "budget", "qi; no audit; verifier pending"),

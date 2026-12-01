@@ -632,9 +632,9 @@
    "page": 88,
    "section": "4",
    "kind": "Corollary",
-   "statement": "The smeared Bogoliubov transformations",
+   "statement": "The smeared Bogoliubov transformations along the momentum cutoff, for K >= 5 (hypothesis and proof added on 1 December 2026)",
    "status": "proved",
-   "checked_by": "none on record",
+   "checked_by": "supervising session; audit: verifier (1 Dec 2026)",
    "widget": "duhamel",
    "new_in_v5": false
   },
@@ -653,7 +653,7 @@
   {
    "label": "rem:noquotient",
    "number": "4.33",
-   "page": 91,
+   "page": 92,
    "section": "4",
    "kind": "Remark",
    "statement": "Why the supremum must be taken with care: the step Finding 1 shows to be false",
@@ -665,24 +665,24 @@
   {
    "label": "rem:stateapprox",
    "number": "4.34",
-   "page": 91,
+   "page": 92,
    "section": "4",
    "kind": "Remark",
    "statement": "Simulating the theory: what the scale and the resolution mean in qubits",
    "status": "proved",
-   "checked_by": "qi; no audit; verifier pending",
+   "checked_by": "qi; no audit; independent verifier",
    "widget": "budget",
    "new_in_v5": false
   },
   {
    "label": "rem:timeerror",
    "number": "4.35",
-   "page": 92,
+   "page": 93,
    "section": "4",
    "kind": "Remark",
    "statement": "The error of the time evolution, linear in abs(t) at zero mode",
    "status": "proved",
-   "checked_by": "qi; no audit; verifier pending",
+   "checked_by": "qi; no audit; independent verifier",
    "widget": "duhamel",
    "new_in_v5": false
   },
@@ -694,14 +694,14 @@
    "kind": "Remark",
    "statement": "The error for nonzero modes, on analytic vectors",
    "status": "proved",
-   "checked_by": "qi; no audit; verifier pending",
+   "checked_by": "qi; no audit; independent verifier",
    "widget": "radius",
    "new_in_v5": false
   },
   {
    "label": "lem:U1cur1pconv",
    "number": "5.1",
-   "page": 98,
+   "page": 99,
    "section": "5",
    "kind": "Lemma",
    "statement": "The truncated current is exact on the bulk and its off-diagonal blocks vanish identically",
@@ -742,7 +742,7 @@
    "kind": "Theorem",
    "statement": "Convergence of the fermion correlation functions under unitary groups, Theorem B: Koo-Saleur approximants along both routes, smeared ones along the momentum cutoff, current modes in Neveu-Schwarz along the momentum cutoff",
    "status": "proved",
-   "checked_by": "qi; no audit; verifier pending",
+   "checked_by": "qi; no audit; independent verifier",
    "widget": "budget",
    "new_in_v5": false
   },
@@ -754,7 +754,7 @@
    "kind": "Corollary",
    "statement": "The same for a wider class of observables",
    "status": "proved",
-   "checked_by": "qi; no audit; verifier pending",
+   "checked_by": "qi; no audit; independent verifier",
    "widget": "",
    "new_in_v5": false
   },
@@ -766,19 +766,19 @@
    "kind": "Proposition",
    "statement": "The explicit error bound for the chiral time evolution along the momentum cutoff",
    "status": "proved",
-   "checked_by": "qi; audit: mp; verifier pending",
+   "checked_by": "qi; audit: mp; independent verifier",
    "widget": "budget",
    "new_in_v5": true
   },
   {
    "label": "rem:simulationbudget",
    "number": "6.4",
-   "page": 107,
+   "page": 108,
    "section": "6",
    "kind": "Remark",
    "statement": "The error budget: what Proposition 6.3 certifies, a sufficient register size, and what is open",
    "status": "proved",
-   "checked_by": "qi; audit: mp; verifier pending",
+   "checked_by": "qi; audit: mp; independent verifier",
    "widget": "budget",
    "new_in_v5": true
   },
@@ -833,7 +833,7 @@
   {
    "label": "lem:waveletrate",
    "number": "A.2",
-   "page": 119,
+   "page": 120,
    "section": "A",
    "kind": "Lemma",
    "statement": "One-particle rate on the wavelet route, with no Sobolev hypothesis",
@@ -869,7 +869,7 @@
   {
    "label": "lem:smearedlower",
    "number": "A.5",
-   "page": 122,
+   "page": 123,
    "section": "A",
    "kind": "Lemma",
    "statement": "Lower bounds for the smeared error, which limit what re-centring gains",
@@ -893,7 +893,7 @@
   {
    "label": "lem:shatbasic",
    "number": "B.2",
-   "page": 124,
+   "page": 125,
    "section": "B",
    "kind": "Lemma",
    "statement": "Basic bounds on the transform of the scaling function, and where it vanishes",
@@ -941,7 +941,7 @@
   {
    "label": "lem:transfer",
    "number": "B.6",
-   "page": 128,
+   "page": 129,
    "section": "B",
    "kind": "Lemma",
    "statement": "The transfer operator and its action",
@@ -1001,7 +1001,7 @@
   {
    "label": "lem:en-shift",
    "number": "C.2",
-   "page": 133,
+   "page": 134,
    "section": "C",
    "kind": "Lemma",
    "statement": "One-particle constants of the shifts, and the exact energy shift",
@@ -1013,7 +1013,7 @@
   {
    "label": "lem:en-first",
    "number": "C.3",
-   "page": 134,
+   "page": 135,
    "section": "C",
    "kind": "Lemma",
    "statement": "First-order energy bounds",
@@ -1037,7 +1037,7 @@
   {
    "label": "lem:en-sampling",
    "number": "C.5",
-   "page": 136,
+   "page": 137,
    "section": "C",
    "kind": "Lemma",
    "statement": "Sampled Sobolev sums",
@@ -1073,7 +1073,7 @@
   {
    "label": "lem:en-esa",
    "number": "C.8",
-   "page": 138,
+   "page": 139,
    "section": "C",
    "kind": "Lemma",
    "statement": "Essential self-adjointness, on every core for the energy, of smeared generators with symmetric coefficients and the summability the lemma states",
@@ -1253,7 +1253,7 @@
   {
    "label": "rem:pairscope",
    "number": "E.6",
-   "page": 156,
+   "page": 157,
    "section": "E",
    "kind": "Remark",
    "statement": "What the three propositions above exclude, and what they do not",
