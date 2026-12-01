@@ -6,6 +6,8 @@
 \usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{array}
+\setlength{\emergencystretch}{3em}
 
 \newtheorem{claim}{Claim}
 \newtheorem{observation}[claim]{Observation}
@@ -29,6 +31,43 @@
 \begin{document}
 \maketitle
 \vspace{-2.2em}
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\textwidth}
+\small
+\noindent\textbf{Note added on 1 December 2026.} The text below is the audit of 29 July 2026 as last revised on
+22 September 2026 (when Finding 6 was rewritten), kept unchanged since as the dated record it is, apart from layout (two displays and one formula broken across lines, one
+table set tighter) so that it typesets without overfull lines. The following of its statements have since been found wrong.
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+\item \textbf{Its numbering.} Statement numbers are those of the published article. Equation and
+page numbers are those of arXiv:2107.13834v3 (24 November 2022, 72 pp.), not of the version of
+record (Commun.\ Math.\ Phys.\ \textbf{398} (2023) 219--289, 71 pp.): arXiv v3 has a Section 4.2.2,
+``A modification of the Koo--Saleur formula'', with equations (159)--(162), and a display (197) that the
+journal version does not have, so the journal's number is the arXiv number for (1)--(158), the arXiv
+number minus 4 for (163)--(196), and minus 5 for (198)--(237). The ``footnote~15'' cited in Finding~2 is
+arXiv v3's footnote on the Ramond sector (p.~48), which the journal version lacks. The addendum at
+the end gives the journal's locator for every finding.
+\item \textbf{The repair of Finding 4} (the Claim closing Section~4) is right for the diagonal blocks
+but does not close the argument: along the wavelet renormalization group the pair blocks of the
+transported approximants do not tend to zero; their squared Hilbert--Schmidt norm is at least
+$c_K\eps_N^{-3}$ already at $k=0$. The conclusion of Remark~4.14 is false, not merely unproved
+(addendum, item~4).
+\item \textbf{Finding 6 is not ``repaired''.} The revision answered it with an $N$-uniform energy bound
+and called Theorem~6.3 unconditional. That bound fails as stated at $K=3$, and Theorem~6.3 itself is
+ill-posed for its own examples (addendum, item~1): Finding~6 understated the problem.
+\item \textbf{The verdict that Theorems A, B and C are true} (abstract, the line after the summary table,
+the section ``Verdict''). Theorem~C (Theorem~6.3) is ill-posed as stated; Theorem~A (Theorem~4.11), read
+with Definition~4.1, is false as printed; Theorem~5.1 fails for the current the article defines
+(addendum, items 1, 2, 5). Theorem~B holds for unitary dynamics.
+\item \textbf{Two smaller points.} The time-evolution bound quoted after Finding~2 from Remark~4.21 sums
+over one Hardy block only; the revision corrects it (its Remark~4.35), and the scaling $2^{-2N}$ stands.
+The measured $\sigma_K$ in the table of Finding~3 are biased in the third decimal ($\sigma_2=1$ and
+$\sigma_3=3-\log_23=1.415\ldots$ exactly); the thresholds read off the table are right.
+\item The ``earlier verification note in \texttt{osborne-stottmeister2023/}'' is an unpublished note in
+the author's working files; it is not part of this repository.
+\end{enumerate}
+\end{minipage}}
+\end{center}
 
 \begin{abstract}
 \noindent
@@ -98,11 +137,11 @@ The domination step in the proof of Lemma 4.5 is invalid, and the stated inequal
 
 \noindent
 The proof reduces convergence to $\ell^2(\Gi,(2L)^{-1})$-convergence of
-\[
+\begin{multline*}
   f^{(N)}_k(M,m)=\sh(\eps_N m)\,\cos(\tfrac14\eps_Nk)^2\,
-  \frac{\sin(\eps_N(m+\tfrac k2))}{\eps_N}\prod_{j=1}^{N-M}m_0\big(\eps_{M+j}(m+k)\big)
+  \frac{\sin(\eps_N(m+\tfrac k2))}{\eps_N}\prod_{j=1}^{N-M}m_0\big(\eps_{M+j}(m+k)\big)\\
   \;\longrightarrow\; f_k(M,m)=\sh(\eps_M(m+k))\,(m+\tfrac k2),
-\]
+\end{multline*}
 and asserts the existence of an $\ell^2$-dominating function via
 \begin{equation}\label{eq:badbound}
   |f^{(N)}_k(M,m)|\;\le\;\Big|(m+\tfrac k2)\sh(\eps_M(m+k))\Big|
@@ -251,11 +290,12 @@ $\sigma_K>3$.
 
 \noindent
 I constructed the Daubechies filters from scratch (spectral factorisation of
-$\cos^{2K}(\xi/2)P_K(\sin^2(\xi/2))$; orthonormality verified to $<6\cdot10^{-15}$) and measured
+$\cos^{2K}(\xi/2)\allowbreak P_K(\sin^2(\xi/2))$; orthonormality verified to $<6\cdot10^{-15}$) and measured
 $\sigma_K$ from dyadic-block $L^2$ decay of $\sh$; the values reproduce the standard
 Villemoes/Daubechies table to 3--4 digits (\texttt{os\_check4.py}).
 
 \begin{center}\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccccccccc}
 \toprule
 $K$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
@@ -333,11 +373,11 @@ that setting $P^\pm$ is diagonal in the plane-wave basis, so $\Dstd$ \emph{is} i
 
 \noindent
 Two incompatible normalisations of the one-particle Virasoro generator are in circulation:
-\[
+\begin{gather*}
 \text{(A) eq.\ (143)/(165):}\quad \ell_k(l)=-(l+\tfrac k2)p_-,
-\qquad\qquad
+\\
 \text{(B) Def.\ 4.2 (181) + (199):}\quad \ell_{\pm,k}e_n=\pm\tfrac L\pi(n\mp\tfrac k2)e_{n\mp k}.
-\]
+\end{gather*}
 (B) is internally consistent --- (181), (184), (198), (199) and the estimates (200)/(201) all use
 it, and $\tilde\ell^{(N)}_{\pm,k}\to\ell_{\pm,k}$ holds in (B) --- but it is (A) that is
 compatible with the bridge formula $L_{\pm,k}=\frac L\pi\,dF_S(\ell_{\pm,k})$ used in (142),
@@ -535,5 +575,120 @@ reproducing the literature values ($\sigma_2=1.000$, $\sigma_3=1.415$, $\sigma_4
 $\sigma_6=2.386$, $\sigma_8=2.917$) to 3--4 digits.
 \item \texttt{os\_check5.py} --- Schwinger cocycle over the finite strip, both normalisations.
 \end{itemize}
+
+\clearpage
+\section*{Addendum (November 2026, revised December 2026): findings against the published article}
+\label{sec:addendum}
+
+\noindent
+This addendum lists what a review in November 2026 found wrong in the published article beyond the
+eight findings above. The findings were derived and cross-audited by AI agents under the author's
+supervision and have not been verified by a human reader; the column ``checks'' gives the number of
+independent checks of each, a derivation or an explicit computation, each by a different agent. Each item is keyed to the journal's numbering, statement and page of the
+version of record, with the number and page in arXiv v3 in brackets. Status words: \emph{refuted},
+false as printed; \emph{ill-posed}, one side of the asserted equality does not exist. The last column
+says where version~5.2 of the revision states and proves the corrected result; its
+numbering is that of the revision, which differs from the journal's.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{1.6cm}c>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+\# & published statement & status & checks & in the revision (version 5.2)\\
+\midrule
+1 & Theorem 6.3 (Theorem C), p.~283 [Thm.~6.3, p.~63] & ill-posed & 4 & Theorem 6.5 restated for smooth
+smearing functions on the momentum-cutoff route; the obstruction proved in Appendix D\\
+2 & Theorem 4.11 (Theorem A), p.~268, with Definition 4.1, p.~252, and (193), p.~267 [pp.~49, 33;
+(198), p.~48] & refuted as printed & 4 & Theorem 4.16 for the approximants (231); the modification in
+Section 4.2.2\\
+3 & the sentence on p.~260 on the ``other components'' [p.~42] & refuted in $\pi_\pm$ & 4 & the opening
+of Section 4.2.4, restricted; the divergence proved in Appendix E\\
+4 & Remark 4.14, p.~269 [p.~50] & refuted & 3 & Remark 4.22 restated; the lower bound proved in
+Appendix E\\
+5 & Theorem 5.1, p.~279, with (217)--(218), p.~278 [p.~59; (222)--(223), p.~58] & refuted for the
+current printed & 3 & Lemma 5.1 and Theorem 5.2, for a truncated current\\
+6 & Proposition 3.10(2), p.~248 [p.~29] & refuted in the Ramond sector & 3 & Proposition 3.17(2),
+corrected; the Majorana statements along the momentum cutoff restricted to the Neveu--Schwarz sector, the
+Ramond case stated as open\\
+7 & equation (7), p.~230 [(7), p.~12] & refuted (sign only) & 3 & equation (7), corrected\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
+\item \textbf{Theorem 6.3 (Theorem C).} The statement fixes the scaling function $s$ and then claims, ``for
+any $n\in\mathbb N$'', convergence of the $n$-point functions of smeared Koo--Saleur approximants to those of the
+smeared Virasoro fields, naming $X_{N,p}=S^{M_p}_N(X_p)$, $X_p\in\mathfrak l(\Lambda_{M_p},\mathbb R)$, as
+admissible. Take $X_1=X_n$ a one-site delta on a lattice $\Lambda_M$ with $L_M\geq2$ and $X_2,\dots,X_{n-1}$ constant; a constant smearing function
+gives $L_{\pm,0}$. At $L=\pi$ the continuum side is then
+$(\Omega,L(f)L_{\pm,0}^{\,n-2}L(f)\Omega)=(2L)^{-2}\sum_{k\ge2}|\hat f_k|^2k^{n-2}(k^3-k)/12$ with
+$|\hat f_k|=\eps_M|\sh(\eps_Mk)|$, a series of non-negative terms. Along the orbit of $2\pi/3$ under doubling
+$|\sh|$ decays only like $|\xi|^{-\rho_c}$, with $\rho_c=6-\log_217<2$ for $K=4$; hence the series diverges for
+$K=4$, $n=3$, and for every $K$ there is an $n$ for which it diverges. The lattice side tends to $+\infty$. The
+right-hand side is not a number, so the statement is ill-posed rather than false with two different finite
+values. The divergence of the continuum side is proved (in version~5.2, Proposition~D.7, in the
+Neveu--Schwarz sector for $n\ge3$); that of the lattice side is proved in outline and corroborated
+numerically. What holds, in version~5.2 (Theorem~6.5(iii)), in the Neveu--Schwarz sector: $n=2$ for $K\ge4$;
+the exponentiated form for $K\ge9$, and for $5\le K\le8$ conditionally on a cited self-adjointness result.
+\item \textbf{Theorem 4.11 (Theorem A).} The theorem names the Koo--Saleur approximants of Definition~4.1, whose
+momentum-cutoff transport wraps cyclically around the Brillouin zone. Its proof uses the operators (193),
+introduced on p.~267 with ``the one-particle operators \dots\ are now given by''; they carry the cutoff
+$\chi_{\Gamma_N}$ and are not that transport, and the journal text never says that the approximants are
+modified (arXiv v3 does, in its Section 4.2.2 and before its (197)). For the approximants of Definition~4.1 the
+error on the vacuum does not tend to zero: at $L=\pi$ its squared norm tends to $(k^3-k)/12$ in the
+Neveu--Schwarz sector ($|k|\ge2$) and to $(k^3+2k)/12$ in the Ramond sector ($|k|\ge1$), for one sign of
+$k$. For the modified chiral compressions the theorem holds, along the momentum-cutoff route.
+\item \textbf{The sentence on p.~260}, ``the convergence of the other components follows along the same line
+albeit the limits are the zero operators'', is false in the positive-energy representations: at $k=0$ the
+chirality-mixing part of the full approximant has pair blocks of squared Hilbert--Schmidt norm of order
+$\eps_N^{-3}$, so it displaces the vacuum by a vector of norm of order $\eps_N^{-3/2}$. It is true at the
+one-particle level and in the Fock representation. Theorems A and C concern the chiral compressions.
+\item \textbf{Remark 4.14} concludes, from the vanishing of the Hilbert--Schmidt norms in (196) [arXiv (201)]
+for $k=0,\pm\pi/L$ in the Neveu--Schwarz sector, that ``a simple extension of Lemma 4.5 is sufficient to prove
+Theorem 4.11 in this case using the wavelet renormalization group''. Those norms are the momentum-cutoff
+transport's. Along the wavelet renormalization group the pair blocks of the transported approximants have
+squared Hilbert--Schmidt norm at least $c_K\eps_N^{-3}$ already at $k=0$, so the remark is false; the repair
+proposed for Finding~4 fails with it.
+\item \textbf{Theorem 5.1.} The lattice current of (217)--(218) is the cyclic shift in momentum space. For the
+$|k|L/\pi$ momenta $n$ with $n+k$ outside $\Gamma_{N,-}$ the shift wraps across the zone, and these entries form
+a pair block of Hilbert--Schmidt norm $(|k|L/\pi)^{1/2}$, for one sign of $k$ and every $N$ with $L_N>|k|L/\pi$. The error applied
+to the vacuum therefore has norm $(|k|L/\pi)^{1/2}$ for all $N$, and (224) fails at $n=0$. The theorem holds
+for a current truncated at the zone boundary.
+\item \textbf{Proposition 3.10(2).} Charge conjugation maps the momentum $k$ to $-k$; in the Ramond sector the
+momentum lattice $\Gamma_{N,+}$ contains $-\pi/\eps_N$ but not $+\pi/\eps_N$, so the one-particle map
+$R^N_{N+1}$ does not commute with charge conjugation on the plane wave of the boundary momentum. Item~(2)
+holds in the Neveu--Schwarz sector. The statements about Majorana fermions in the Ramond sector along the
+momentum cutoff, which rest on it, are open.
+\item \textbf{Equation (7).} With the creation operators in the printed order the right-hand side carries the
+sign $(-1)^{n(n-1)/2}$, so the formula is wrong when $n\equiv2,3\pmod4$; at $n=2$,
+$\langle\Omega,a(\xi_1)a(\xi_2)a^\dagger(\eta_3)a^\dagger(\eta_4)\Omega\rangle$ is minus the printed determinant.
+Nothing downstream depends on the sign.
+\end{enumerate}
+
+\subsection*{The eight findings in the journal's numbering}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+\# & locator above (arXiv v3) & version of record\\
+\midrule
+1 & Lemma 4.5, p.~46 & Lemma 4.5, p.~263; the step ``because of the uniform continuity of $\hat s$'', p.~265\\
+2 & (204)--(210), pp.~53--54; footnote 15, p.~48 & (199)--(205), pp.~273--274; the footnote has no counterpart\\
+3 & ``sufficiently regular'' & Theorems B and C, p.~223; Lemma 4.5, p.~263; Theorem 4.6, p.~265; Lemma 4.15,
+p.~269; Theorem 4.16, p.~271; Theorem 5.1, p.~279; Theorem 6.3, p.~283\\
+4 & Remark 4.14, p.~50; (200), (201) & Remark 4.14, p.~269; (195), p.~267, (196), p.~268\\
+5 & Definition 4.2, (181), (199) against (165), (167); (170) & Definition 4.2 and (177), p.~261; (194), p.~267;
+against (161), (163), p.~258; (166), p.~259\\
+6 & Theorem 6.3, proof, p.~64; (236)--(237) & Theorem 6.3, p.~283; the two assertions, p.~285; (231), p.~284,
+and (232), p.~285\\
+7 & preamble of Lemma 4.15, p.~50; (197) and (159)--(162) & p.~269; (197) and (159)--(162) have no counterpart:
+the modification appears only as $\chi_{\Gamma_N}$ in (193), p.~267\\
+8 & (25), p.~15; Lemma 3.7, p.~27; (204)/(205), p.~53; (213), p.~56; (146), (147); (160)/(162) & (25),
+p.~233; Lemma 3.7, p.~246; (199)/(200), p.~273; (208), p.~275; (146), (147), p.~255; no counterpart of
+(160)/(162)\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \end{document}

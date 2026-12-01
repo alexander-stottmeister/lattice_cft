@@ -32,8 +32,8 @@ export const WIDGETS = [
 {
   id: 'ladder', title: 'How regular the scaling function must be',
   result: 'Definition 3.12, Remark 3.13',
-  blurb: `"Sufficiently regular" hides four thresholds. Move the slider to the Sobolev index you
-    want and read off the smallest Daubechies order that supplies it. The advertised rate is at
+  blurb: `"Sufficiently regular" hides a ladder of thresholds. Move the slider to the Sobolev index
+    you want and read off the smallest Daubechies order that supplies it. The advertised rate is at
     &delta; = 2, which needs K &ge; 9, not the K &ge; 2 of folklore.`,
   controls: [{ k: 'rho', label: 'required exponent', min: 0.5, max: 3.5, step: 0.25, value: 3 }],
   draw(c, p, ctx) {
@@ -43,7 +43,7 @@ export const WIDGETS = [
     const need = Ks.find((k) => S[k] > p.rho);
     plot(c, { series: [
         { x: Ks, y: Ks.map((k) => S[k]), label: 'σ_K (Sobolev)' },
-        { x: Rk, y: Rk.map((k) => R[k]), label: 'ρ (pointwise, recorded)', dash: [5, 3] },
+        { x: Rk, y: Rk.map((k) => R[k]), label: 'ρ_K (pointwise, closed form)', dash: [5, 3] },
         { x: need ? [need] : [], y: need ? [S[need]] : [], points: true, size: 5.5, color: theme().series[2] }],
       hlines: [{ y: p.rho, dash: [2, 4] }], xlabel: 'Daubechies order K', ylabel: 'exponent',
       xlim: [1.6, 12.4], ylim: [0.6, 4.1], legend: 'tl' });
@@ -57,8 +57,9 @@ export const WIDGETS = [
   id: 'rates', title: 'The sharp rate on the momentum-cutoff route',
   result: 'Lemma 4.15, Theorem 4.16, Remark 4.8',
   blurb: `The difference of the approximant and the generator is an explicit multiplier, so its
-    operator norm is a supremum you can evaluate. The rate is min{&delta;,2}: the cap at 2 is real,
-    and it is why the wavelet route needs re-centring to keep up.`,
+    operator norm is a supremum you can evaluate. The rate is min{&delta;,2}, and the cap at 2 is
+    real. Along the wavelet route the centre-of-mass phase limits the bound at k &ne; 0 to
+    min{&delta;,1} (Remark 4.8).`,
   controls: [{ k: 'delta', label: 'Sobolev index δ', min: 0, max: 3, step: 0.25, value: 2 },
              { k: 'kk', label: 'mode k', min: 1, max: 6, step: 1, value: 2 }],
   draw(c, p, ctx) {
@@ -139,44 +140,69 @@ export const WIDGETS = [
         { x: ns, y: img, label: p.mod ? 'truncated shift' : 'cyclic shift', points: true, size: 2.2 },
         { x: ns, y: ns, label: 'identity', dash: [4, 4], width: 1.2 }],
       xlabel: 'momentum n', ylabel: 'image of n', hlines: [{ y: 0 }], vlines: [{ x: 0 }], legend: 'tl' });
+    const hs = K.currentOffdiagHS(p.N, p.kk, !!p.mod), ok = lim > 2 * p.kk;
     return p.mod
-      ? `the ${wrapped.length} momenta at the top of the zone are <b>dropped</b> rather than wrapped,
-         so nothing is carried across the Fermi point and the off-diagonal Hilbert&ndash;Schmidt norm
-         is <b>exactly 0</b> &mdash; at every scale, and for every mode.`
+      ? `the ${wrapped.length} momenta at the top of the zone are <b>dropped</b> rather than wrapped.
+         The off-diagonal Hilbert&ndash;Schmidt norm of the difference, counted here, is
+         <b>${hs.toFixed(3)}</b>; Lemma 5.1 proves it is exactly 0 whenever 2<sup>N</sup> &gt; 2k`
+        + (ok ? `, as here.` : `, which fails here (2<sup>${p.N}</sup> &le; ${2 * p.kk}).`)
       : `${wrapped.length} momenta <b>wrap</b> from one edge of the zone to the other, crossing the
-         Fermi point. They leave an off-diagonal block of modulus one, so the Hilbert&ndash;Schmidt
-         norm is <b>${Math.sqrt(p.kk).toFixed(3)}</b> = &radic;(|k|L/&pi;), the same at every scale:
-         it does not tend to zero, which is why the published proof pattern is unavailable.`;
+         Fermi point. The off-diagonal Hilbert&ndash;Schmidt norm of the difference, counted here,
+         is <b>${hs.toFixed(3)}</b>, against &radic;(|k|L/&pi;) = ${Math.sqrt(p.kk).toFixed(3)}: it does
+         not tend to zero, which is why the published proof pattern is unavailable.`;
   },
 },
 {
-  id: 'budget', title: 'The simulation budget, and why chirality halves the cost',
+  id: 'budget', title: 'The certified simulation budget',
   result: 'Proposition 6.3, Remark 6.4',
-  blurb: `The bottleneck is not the dynamics but the ground state. Its error is first order on the
-    full two-component algebra and <em>second</em> order on a chiral subalgebra, which is where the
-    conformal structure lives; that squaring is a square root in the qubit count.`,
-  controls: [{ k: 'M', label: 'observation scale M', min: 2, max: 8, step: 1, value: 4 },
-             { k: 'logeta', label: 'target accuracy 10^', min: -8, max: -1, step: 1, value: -4 },
-             { k: 'd', label: 'degree d', min: 1, max: 8, step: 1, value: 2 },
-             { k: 'T', label: 'time T', min: 0, max: 10, step: 1, value: 1 }],
+  blurb: `The paper's one explicit error bound on simulated correlation functions. For the chiral conformal
+    Hamiltonian (the flow of the Virasoro mode k = 0) along the momentum cutoff, Proposition 6.3
+    bounds the error of a lattice correlation function by a ground-state term, of first order on the
+    full two-component algebra and of <em>second</em> order on a chiral subalgebra, plus a dynamics term
+    of second order that grows linearly in the time and with the observation scale M. For chiral
+    observables the dynamics term is the larger one beyond a time of order 2<sup>&minus;M</sup>.
+    Nothing here is certified for other flows, and these correlators can also be computed classically.
+    The widget fixes L = &pi; and &epsilon;<sub>0</sub> = L, i.e. L<sub>0</sub> = 1 (one pair of sites at scale 0);
+    Remark 6.4(3) gives the count 2<sup>N+2</sup>L<sub>0</sub> for a general L<sub>0</sub>. The register size is found by evaluating the bound in floating
+    point; on the 576 test cases of <code>tools/make_data.py</code> it agrees with a decision in exact
+    rational arithmetic, which <code>tools/check_js.mjs</code> verifies.`,
+  controls: [{ k: 'M', label: 'observation scale M', min: 0, max: 8, step: 1, value: 3 },
+             { k: 'logrho', label: 'target accuracy 10^', min: -8, max: -1, step: 1, value: -4 },
+             { k: 'dA', label: 'degree of A', min: 0, max: 4, step: 1, value: 1 },
+             { k: 'dB', label: 'degree of B', min: 0, max: 4, step: 1, value: 1 },
+             { k: 'T', label: 'time horizon T', min: 0, max: 10, step: 1, value: 1 },
+             { k: 'chiral', label: 'chiral subalgebra', type: 'check', value: 1 },
+             { k: 'ramond', label: 'Ramond sector', type: 'check', value: 0 }],
   draw(c, p, ctx) {
-    const kk = K.PI / (Math.pow(2, -p.M) * K.PI) - 0.5, ds = [];
-    for (let i = 1; i <= 9; i++) ds.push(i);
-    const full = ds.map((i) => K.vacuumDeviation(p.M + i, kk).full);
-    const chir = ds.map((i) => K.vacuumDeviation(p.M + i, kk).chiral);
-    plot(c, { series: [{ x: ds, y: full, label: 'full algebra (order 1)' },
-                       { x: ds, y: chir, label: 'chiral subalgebra (order 2)' }],
-      ylog: 2, xlabel: 'N − M', ylabel: 'η_M(N)', xticks: ds.map((i) => ({ v: i, label: String(i) })), legend: 'bl' });
-    const eta = Math.pow(10, p.logeta), base = Math.pow(2, p.M), fac = p.d * (1 + p.T) / eta;
-    return `at accuracy 10<sup>${p.logeta}</sup> the chiral route needs about
-      <b>${(base * Math.sqrt(fac)).toExponential(2)}</b> qubits and the full algebra about
-      <b>${(base * fac).toExponential(2)}</b>: order 2^M&radic;(d(1+T)/&eta;) against 2^M d(1+T)/&eta;.`;
+    const rho = Math.pow(10, p.logrho), chiral = !!p.chiral, ramond = !!p.ramond;
+    const cert = K.certifiedBudget(p.M, ramond, chiral, p.dA, p.dB, p.T, rho);
+    const n1 = cert ? cert.N - p.M + 3 : 30, ns = [], g = [], dy = [], tot = [];
+    for (let i = 1; i <= Math.max(n1, 6); i++) {
+      const b = K.budgetTerms(p.M, p.M + i, ramond, chiral, p.dA, p.dB, p.T);
+      ns.push(i); g.push(b.ground); dy.push(b.dynamics); tot.push(b.ground + b.dynamics);
+    }
+    const pos = tot.concat(g, dy, [rho]).filter((v) => v > 0);
+    plot(c, { series: [{ x: ns, y: g, label: chiral ? 'ground state (2nd order)' : 'ground state (1st order)' },
+                       { x: ns, y: dy, label: 'dynamics, |t| ≤ T' },
+                       { x: ns, y: tot, label: 'certified bound', width: 2.6 }],
+      ylog: 2, ylim: [Math.min(...pos) / 4, Math.max(...pos) * 4], hlines: [{ y: rho }],
+      vlines: cert ? [{ x: cert.N - p.M }] : [], xlabel: 'refinement steps N − M',
+      ylabel: 'error bound', legend: 'bl' });
+    if (p.dA + p.dB === 0) return `monomials of degree 0 are multiples of the identity: their correlation
+      functions are exact at every scale, and there is nothing to certify.`;
+    if (!cert) return `the bound does not reach 10<sup>${p.logrho}</sup> below N = 200, so nothing is certified here.`;
+    const when = p.T === 0 ? 'at t = 0' : `for all |t| &le; ${p.T}`;
+    return `Proposition 6.3 certifies an error of at most 10<sup>${p.logrho}</sup> ${when}
+      from N = <b>${cert.N}</b> on, i.e. on a register of <b>${cert.qubits.toExponential(2)}</b> qubits
+      (2<sup>N+2</sup>, for L<sub>0</sub> = 1): a <em>sufficient</em> count, not a proven minimum. There the bound is
+      ${f2(cert.ground)} (ground state) + ${f2(cert.dynamics)} (dynamics). It covers only the flow of the
+      chiral conformal Hamiltonian and monomials of degree ${p.dA + p.dB} at the scale M = ${p.M}.`;
   },
 },
 {
-  id: 'multiplicity', title: 'What the connecting unitaries really require',
+  id: 'multiplicity', title: 'What the connecting unitaries really require (Neveu–Schwarz sector)',
   result: 'Zini–Wang note, Corollary 3.2 and Theorem 4.1',
-  blurb: `The introduction gave the obstruction as the states failing to be pure. The criterion is
+  blurb: `The published introduction gave the obstruction as the states failing to be pure. The criterion is
     the <em>constancy</em> of the multiplicity, not its vanishing. It is constant at every finite
     scale, and collapses only in the limit, and only on one of the two routes.`,
   controls: [{ k: 'N', label: 'scale N', min: 2, max: 6, step: 1, value: 3 },
@@ -190,7 +216,7 @@ export const WIDGETS = [
       xlabel: 'renormalization step M', ylabel: 'm(S)', ylim: [-2, m * 1.25],
       xticks: Ms.map((x) => ({ v: x, label: String(x) })).concat([{ v: 8, label: '∞' }]),
       vlines: [{ x: 7.5 }], legend: 'tl' });
-    return `|&Gamma;| = ${m}, so the collapse is by a factor 2<sup>${m}</sup>. The chiral halves are
+    return `Neveu&ndash;Schwarz sector: |&Gamma;| = ${m}, so the collapse is by a factor 2<sup>${m}</sup>. The chiral halves are
       entangled with &Vert;[P(k), p]&Vert; = <b>${f2(K.commutatorNorm(p.N, p.kk))}</b>, and the entropy
       density is exactly 2ln2 &minus; 1 = <b>${K.ENTROPY_DENSITY.toFixed(6)}</b>.`;
   },
@@ -223,13 +249,12 @@ export const WIDGETS = [
     const blow = Math.log(1e308) / cc;
     return `the constant is <b>${f2(cc)}</b>, so the window shown is only t &le; ${tmax.toExponential(2)}:
       &lambda; reaches <b>${f2(at)}</b> there against <b>${f2(tmax)}</b> at the zero mode, and it passes
-      the largest representable number at t &asymp; <b>${blow.toExponential(2)}</b>. The bound is
-      conservative &mdash; the measured constant behaves like &sigma;|k|&langle;k&rangle; &mdash; but the
-      contrast with the zero mode is the point.`;
+      the largest representable number at t &asymp; <b>${blow.toExponential(2)}</b>. The constant of
+      Lemma 4.12 is an upper bound and not sharp; the contrast with the zero mode is the point.`;
   },
 },
 {
-  id: 'radius', title: 'The analyticity radius, uniform in the mode',
+  id: 'radius', title: 'The analyticity radius, uniform in the basis vector',
   result: 'Corollary 4.5, Remark 4.36',
   blurb: `Summing the binomial series instead of bounding it crudely gives a radius of 1/|k|,
     independent of which basis vector you start from. The published estimate gave a radius that

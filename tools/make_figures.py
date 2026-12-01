@@ -101,10 +101,11 @@ def fig_regularity(theme):
     f.points(Ks, [sig[str(K)] for K in Ks], 0, size=3.8)
     rk = sorted(int(k) for k in rho)
     f.line(rk, [rho[str(K)] for K in rk], 1, width=1.8, dash="5 3",
-           label="ρ  (pointwise, recorded)")
+           label="ρ_K  (pointwise, closed form)")
     f.points(rk, [rho[str(K)] for K in rk], 1, size=3.4)
     for thr, minK, lab in ((1.0, 3, "σ > 1  →  K ≥ 3"),
                            (1.5, 4, "σ > 3/2  →  K ≥ 4"),
+                           (2.0, 5, "σ > 2  →  K ≥ 5"),
                            (2.5, 7, "σ > 5/2  →  K ≥ 7"),
                            (3.0, 9, "σ > 3  →  K ≥ 9")):
         f.hline(thr, color="mute", dash="2 4", width=1.0)
@@ -161,21 +162,31 @@ def fig_support(theme):
 
 # ------------------------------------------------------------------ figure 5
 def fig_budget(theme):
-    v = load("recorded.json")["vacuum_deviation"]
-    nm = [n - v["M"] for n in v["N"]]
-    f = Fig(940, 470, theme, title="The ground state is the bottleneck, and chirality squares it",
-            xlabel="N − M", ylabel="η_M(N),  vacuum-symbol deviation")
-    f.line(nm, v["full"], 1, width=2.2, label="full two-component algebra   order %.2f" % np.mean(v["rates_full"][-3:]))
-    f.points(nm, v["full"], 1, size=3.6)
-    f.line(nm, v["chiral"], 2, width=2.2, label="chiral subalgebra   order %.2f" % np.mean(v["rates_chiral"][-3:]))
-    f.points(nm, v["chiral"], 2, size=3.6)
+    """Proposition 6.3 for the chiral conformal Hamiltonian along the momentum cutoff: the terms of
+    the certified bound against N - M, at M = 3, Neveu-Schwarz, d_A = d_B = 1, |t| <= T = 1, L = pi,
+    eps_0 = L.  The same closed forms as tools/make_data.py (simulation_budget) and the budget widget."""
+    from make_data import budget_eta, budget_theta
+    M, dA, dB, T = 3, 1, 1, 1.0
+    d = dA + dB
+    nm = list(range(1, 13))
+    full = [0.25 * d * d * budget_eta(M, M + n, False, False) for n in nm]
+    chir = [0.25 * d * d * budget_eta(M, M + n, False, True) for n in nm]
+    th = budget_theta(M, False)
+    dyn = [dB * th * T * (2.0 ** (-(M + n)) * PI) ** 2 / 6.0 for n in nm]
+    order = lambda v: float(np.mean([np.log2(v[i] / v[i + 1]) for i in range(len(v) - 4, len(v) - 1)]))
+    f = Fig(940, 470, theme, title="Proposition 6.3, terms of the bound: k = 0 flow, NS, M = 3, T = 1, d_A = d_B = 1",
+            xlabel="refinement steps N − M", ylabel="term of the error bound")
+    f.line(nm, full, 1, width=2.2, label="ground state, full algebra   order %.2f" % order(full))
+    f.points(nm, full, 1, size=3.6)
+    f.line(nm, chir, 2, width=2.2, label="ground state, chiral subalgebra   order %.2f" % order(chir))
+    f.points(nm, chir, 2, size=3.6)
+    f.line(nm, dyn, 0, width=2.2, dash="6 3", label="dynamics, |t| ≤ 1   order %.2f" % order(dyn))
+    f.points(nm, dyn, 0, size=3.2)
     f.ylog(2)
     f.xticks(nm)
     f.legend_at("tr")
-    f.annotate(nm[len(nm) // 2], v["full"][len(nm) // 2], "|sin(π 2^-(N-M)/4)|",
-               dx=8, dy=-10, anchor="start", color=1, size=12.5)
-    f.annotate(nm[len(nm) // 2], v["chiral"][len(nm) // 2], "its square",
-               dx=8, dy=14, anchor="start", color=2, size=12.5)
+    f.annotate(1.0, 2.0 ** -21, "for chiral observables at T = 1 the dynamics term is the larger one",
+               dx=0, dy=0, anchor="start", color=2, size=12.5, italic=True)
     return f
 
 

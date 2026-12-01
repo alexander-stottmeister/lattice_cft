@@ -1,10 +1,12 @@
 # Osborne–Stottmeister — what else can be improved right now
 
-> **Note of 30 November 2026.** This file is kept as the record of 22 September 2026. An examination in
-> November 2026 found that several statements it records as proved or repaired are false or not proved
-> as stated, among them "Theorem 6.5 … now unconditional", Proposition 6.6 and the re-centred rate of
-> Remark 4.24. [`docs/reference/status.md`](docs/reference/status.md) lists them; where the two
-> disagree, the status page is right.
+> **Note of 1 December 2026.** This file is kept as the record of 22 September 2026. Several
+> statements it records as proved or repaired were found false or not proved as stated, among them
+> "Theorem 6.5 … now unconditional", Proposition 6.6, Lemma 4.19, the repair of Finding 4 and the
+> re-centred rate of Remark 4.24; the passages concerned carry a note of the same date. Version 5.2 of
+> the revision corrects them, and `CHANGES-v5-to-v5.2.md` itemises the corrections.
+> [`docs/reference/status.md`](docs/reference/status.md) gives the status of every statement; where it
+> and this file disagree, the status page is right.
 
 Numbering is **v5**, as compiled in `build/free_fermion_cft_v5.aux`; the v4-to-v5 correspondence
 is tabulated in the "Numbering" note of `CHANGES-v4-to-v5.md`, to which "already done" refers.
@@ -28,6 +30,9 @@ more of them, which is why these items are *immediate* rather than research prob
 ## Tier 1 — ~~high value, provable with what is in hand~~ **ALL DONE (items 1–5)**
 
 ### 1. ~~The smeared energy bound, carried as a hypothesis → **Theorem**~~ — **DONE** (now Proposition 6.6, with proof)
+
+> *Note of 1 December 2026:* Theorem 6.5 is not unconditional, and Proposition 6.6 is false as
+> stated at K = 3; see the note at the top.
 
 Theorem 6.5 is unconditional. The proof went as sketched, with one improvement over the estimate
 made here: the relative bound needs only `⟨k⟩^{1/2}`, not `⟨k⟩`, because
@@ -431,6 +436,9 @@ called the measured exponent `K−𝒦₂` when Lemma 3.11 only guarantees `K−
 
 **All 14 items are done** (Tier 1: 1–5; Tier 2: 6–10; Tier 3: 11–14). What remains is the
 "Not immediate" list above, which is genuinely future work rather than proof debt.
+
+> *Note of 1 December 2026:* proof debt was found since in several of these items; see the note at
+> the top.
 
 `free_fermion_cft_v5.tex` compiles clean (0 errors, 0 undefined references or citations, no
 multiply-defined labels); `diff_v4_v5.pdf` is the latexdiff against the untouched author source.

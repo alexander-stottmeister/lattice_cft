@@ -6,7 +6,7 @@
 # carry fixed dates rather than \today, which is the other half of reproducibility.
 set -eu
 cd "$(dirname "$0")/.."
-export SOURCE_DATE_EPOCH=1790035200 FORCE_SOURCE_DATE=1
+export SOURCE_DATE_EPOCH=1796083200 FORCE_SOURCE_DATE=1
 mkdir -p build docs/pdf
 # Run until the output stops changing, not a fixed number of times. Two passes settle the two
 # notes but not the paper, whose cross-references need a third: the committed PDF was built

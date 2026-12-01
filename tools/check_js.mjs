@@ -39,6 +39,33 @@ V.N.forEach((N, i) => {
   wv = Math.max(wv, Math.abs(d.full / V.full[i] - 1), Math.abs(d.chiral / V.chiral[i] - 1));
 });
 lines.push(['vacuum deviation, rel. err', wv]);
+// the certified simulation budget of Proposition 6.3 against the Python table
+const SB = R.simulation_budget; let wb = 0, nmis = 0;
+for (const c of SB.cases) {
+  const j = K.certifiedBudget(c.M, c.ramond, c.chiral, c.dA, c.dB, c.T, c.rho);
+  if (c.N === null || j === null) { if ((c.N === null) !== (j === null)) nmis++; continue; }
+  if (j.N !== c.N) nmis++;
+  const rel = (a, b) => (b === 0 ? Math.abs(a) : Math.abs(a / b - 1));
+  wb = Math.max(wb, rel(j.ground, c.ground), rel(j.dynamics, c.dynamics));
+}
+lines.push([`budget terms (${SB.cases.length} cases), rel. err`, wb]);
+lines.push(['budget: cases with a different N', nmis]);
+let wt = 0;
+for (const [key, frac] of Object.entries(SB.theta_squared_exact)) {
+  const M = parseInt(key, 10), ramond = key.endsWith('R');
+  const [num, den] = frac.split('/').map(Number);
+  wt = Math.max(wt, Math.abs(K.budgetTheta(M, ramond) ** 2 / (num / den) - 1));
+}
+lines.push(['Theta_M^2 against exact rationals, rel. err', wt]);
+// the current kernel: Lemma 5.1(ii) (truncated, 2^N > 2k) and eq. (290) (cyclic), and the recorded values
+let wc = 0;
+for (let N = 2; N <= 7; N++) for (let k = 1; k <= 6; k++) {
+  if (Math.pow(2, N) > 2 * k) wc = Math.max(wc, K.currentOffdiagHS(N, k, true));
+  if (Math.pow(2, N) > k) wc = Math.max(wc, Math.abs(K.currentOffdiagHS(N, k, false) - Math.sqrt(k)));
+}
+const WZ = R.wzw_currents.unmodified_hs;
+WZ.k.forEach((k, i) => { wc = Math.max(wc, Math.abs(K.currentOffdiagHS(5, k, false) - WZ.value[i]) > 0.05 ? 1 : 0); });
+lines.push(['current HS norms vs Lemma 5.1, (290), recorded', wc]);
 // fitted rate reproduces min(delta,2)
 const rr = ['0','0.5','1','2','3'].map(d => {
   const Ns=[4,5,6,7,8], v=Ns.map(N=>K.opnorm(N,2,parseFloat(d)));

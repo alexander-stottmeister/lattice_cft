@@ -1,10 +1,12 @@
 # `free_fermion_cft_v4.tex` → `free_fermion_cft_v5.tex`
 
-> **Note of 30 November 2026.** This file is kept as the record of 22 September 2026. An examination in
-> November 2026 found that several statements it records as proved or repaired are false or not proved
-> as stated, among them "Theorem 6.5 … now unconditional", Proposition 6.6 and the re-centred rate of
-> Remark 4.24. [`docs/reference/status.md`](docs/reference/status.md) lists them; where the two
-> disagree, the status page is right.
+> **Note of 1 December 2026.** This file is kept as the record of 22 September 2026. Several
+> statements it records as proved or repaired were found false or not proved as stated, among them
+> "Theorem 6.5 … now unconditional", Proposition 6.6, Lemma 4.19, the repair of Finding 4 and the
+> re-centred rate of Remark 4.24; the passages concerned carry a note of the same date. Version 5.2 of
+> the revision corrects them, and `CHANGES-v5-to-v5.2.md` itemises the corrections.
+> [`docs/reference/status.md`](docs/reference/status.md) gives the status of every statement; where it
+> and this file disagree, the status page is right.
 
 Revision implementing the eight findings of `critical-reread.pdf`. The source compiles clean
 (0 errors, 0 undefined references/citations; 97 pp vs. 72 pp).
@@ -20,6 +22,11 @@ underlined in blue.
 > Remarks 4.30, 4.32 and 4.33, Lemma 5.1, Remark 5.3, Proposition 6.3, Remark 6.4 and
 > Proposition 6.6. The statements the findings concern map as follows.
 >
+> *Note of 1 December 2026:* `free_fermion_cft_v4.tex` is the authors' unreleased draft, not the published
+> version, and the equation and page numbers of `critical-reread.pdf` are those of arXiv v3, which differ
+> from the version of record's from equation (159) on; the addendum of `critical-reread.pdf` gives the
+> journal's numbers.
+>
 > | v4 | 3.6 | 3.7 | 3.8 | 3.11 | 3.12 | 4.2 | 4.3 | 4.5 | 4.6 | 4.10 | 4.11 | 4.14 | 4.15 | 4.16 | 4.20 | 5.1 | 6.3 |
 > |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 > | v5 | 3.7 | 3.9 | 3.11 | 3.18 | 3.19 | 4.3 | 4.5 | 4.7 | 4.9 | 4.15 | 4.16 | 4.22 | 4.23 | 4.25 | 4.34 | 5.2 | 6.5 |
@@ -30,6 +37,11 @@ underlined in blue.
 **No theorem statement changed.** Theorems A, B, C and 4.6/4.11/4.16/5.1/6.1/6.3 (v4 numbering) are as before,
 with hypotheses now quantified and one previously implicit ingredient of Theorem 6.3 promoted to
 a stated proposition and proved (Proposition 6.6 of v5).
+
+> *Note of 1 December 2026:* this is not so. 11 of the 27 theorems, lemmas, propositions and
+> corollaries that v4 and v5 share changed their statements, among them Theorems 4.9, 4.16, 4.25 and
+> 5.2 (v5 numbering); Theorems A, B, C, 6.1 and 6.5 are verbatim. Proposition 6.6 is false as stated
+> at K = 3.
 
 ---
 
@@ -252,6 +264,10 @@ projections.
   "identical to that of Theorem 4.25" is not available. The theorem is still true — the offending
   block sits at momenta `≈ ±π/ε_N` and annihilates any fixed finite-particle vector once `N` is
   large — but not for the stated reason.
+  *Note of 1 December 2026:* the theorem is not true for the cyclic current. For one sign of `k`
+  the wrapped entries form a pair-creation block of the same norm, which displaces the vacuum by
+  `(|k|L/π)^{1/2}` at every `N`; the published Theorem 5.1 fails for that current and holds for the
+  truncated current of Lemma 5.1.
 - **Fix.** Carry over the `χ_{Γ_N}` modification of §4.2.2, which §5 had not done: (262).
 - **New Lemma 5.1**, proved, with four exact statements: `j̄̃^{(N)}_k = j_k` on the bulk (no
   discretisation error at all); off-diagonal blocks **identically zero**, hence no
@@ -340,6 +356,11 @@ What closes it: `ℓ_{±,k}` and `ℓ̃^{(N)}_{±,k}` are bounded `h¹ → h⁰`
 `h¹`-dense, and `P^±` preserves `h¹`. The remark now also notes that this is an independent
 reason for passing to the momentum-cutoff group, where `P^±` leaves `D_std` invariant.
 
+> *Note of 1 December 2026:* this does not close it. The argument covers the diagonal blocks only;
+> along the wavelet renormalization group the pair blocks diverge in the positive-energy
+> representations, so the claim of the remark is false. Version 5.2 says so in Remark 4.22 and proves
+> it in Appendix E.
+
 ---
 
 ## 4. Normalisation of `ℓ_{±,k}` (Finding 5)
@@ -354,6 +375,9 @@ Everything is now consistent with `L_{±,k} = (L/π) dF_S(ℓ_{±,k})` throughou
 ---
 
 ## 5. Theorem 6.5 (Finding 6) — now unconditional
+
+> *Note of 1 December 2026:* not so. Proposition 6.6 is false as stated at K = 3, and Theorem 6.5
+> as stated is ill-posed for its own examples; version 5.2 restates both (see the status page).
 
 The proof previously ended with two asserted "additional observations". They are the decisive
 step and are not implied by Theorem 4.25: already `L_±(X)Ω₀` is an infinite two-particle

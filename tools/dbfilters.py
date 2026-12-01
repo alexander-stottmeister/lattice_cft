@@ -118,7 +118,9 @@ _MIRRORED = {
 _MU_REFERENCE = {4: 5.99, 10: 16.87}
 _MU_RATIO_REFERENCE = {2: 0.789, 12: 0.891}
 
-# the Villemoes/Daubechies values quoted in numerics/os_check4.py and in Remark 3.13
+# the reference values quoted in numerics/os_check4.py (as Villemoes/Daubechies values there); the selftest
+# compares the dyadic-block fit with them at its own tolerance.  Remark 3.13 of the manuscript now prints the
+# certified values of Appendix B (e.g. sigma_6 = 2.3884), which tools/make_data.py records.
 _SIGMA_REFERENCE = {2: 1.000, 3: 1.415, 4: 1.776, 6: 2.386, 8: 2.917}
 
 

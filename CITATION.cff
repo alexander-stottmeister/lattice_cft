@@ -12,15 +12,18 @@ abstract: >-
   recorded, among them an invalid domination step that recurs in three places, an
   error estimate that is infinite as stated in the Ramond sector, three unstated
   regularity thresholds of which the largest is K >= 9, and a normalisation that read
-  literally gives central charge (L/pi)^2. An examination in November 2026 found
-  further defects, in the published article (among them the statements of its
-  Theorems A and C) and in the revision; the status page of the repository lists
-  them. The repository contains the revised manuscript, which is under correction,
-  with sharp one-particle rates, Duhamel estimates, a reconstruction theorem for smeared
-  Koo-Saleur approximants and a quantum-simulation error bound; a separate
-  note showing that the obstruction to the Zini-Wang low-energy scaling limit is
-  constancy of the GNS multiplicity rather than purity; and nineteen numpy scripts
-  supporting every quoted number.
+  literally gives central charge (L/pi)^2. A review in November 2026 found that three
+  theorems of the published article hold only in a corrected form: the Virasoro
+  correlation-function theorem (Theorem C) is ill-posed for its own examples and
+  holds for smooth smearing functions, the convergence theorem for the Koo-Saleur
+  approximants (Theorem A) holds for the modified chiral approximants its proof uses,
+  and the current theorem (Theorem 5.1) holds for a truncated current. The repository
+  contains version 5.2 of a revised manuscript, which states and proves these
+  corrected forms and adds sharp rates, Duhamel estimates, energy bounds, a
+  reconstruction theorem for smeared Koo-Saleur approximants and a quantum-simulation
+  error bound; the status of every statement (docs/reference/status.md); a separate
+  note on the GNS-multiplicity criterion in the Zini-Wang comparison; and the numpy
+  scripts behind every quoted number.
 type: software
 authors:
   - family-names: Stottmeister

@@ -48,10 +48,11 @@ export function buildCheck(ctx) {
   const sec = el('section', 'widget'); sec.id = 'check';
   sec.appendChild(el('h2', null, 'Check the numbers yourself'));
   sec.appendChild(el('p', 'result', 'tools/check_js.mjs runs the same comparisons outside the browser'));
-  sec.appendChild(el('p', 'blurb', `Every curve above is computed here, in your browser, from the
+  sec.appendChild(el('p', 'blurb', `Most curves above are computed here, in your browser, from the
     filter taps in <code>data/filters.json</code>. These rows compare that computation against the
-    values <code>tools/make_data.py</code> produced with numpy. If a row disagrees, the page is
-    lying to you and the badge says so.`));
+    values <code>tools/make_data.py</code> produced with numpy. If a row disagrees, the browser and
+    numpy disagree and the badge says so. Agreement checks the arithmetic, not the mathematics: a
+    wrong formula computed the same way twice agrees with itself.`));
   const rows = [];
   const R = ctx.recorded, F = ctx.filters;
   let worst = 0;
@@ -113,5 +114,5 @@ export async function start() {
   renderAll();
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderAll, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
-  $('#status').textContent = `${WIDGETS.length} widgets, computed in your browser`;
+  $('#status').textContent = `${WIDGETS.length} widgets, computed in your browser except where a readout says recorded`;
 }

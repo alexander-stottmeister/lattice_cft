@@ -70,6 +70,76 @@ export function vacuumDeviation(N, k) {
   return { full: Math.abs(Math.sin(0.25 * eps * k)), chiral: Math.pow(Math.sin(0.25 * eps * k), 2) };
 }
 
+/* --- the certified simulation budget, v5 Proposition 6.3 and Remark 6.4 ------------------
+ * Momentum-cutoff route, complex fermions, flow of the chiral conformal Hamiltonian (k = 0),
+ * L = pi and eps_0 = L (L_0 = 1), so eps_N = 2^-N pi and the momenta are n = j (Ramond) or
+ * j + 1/2 (Neveu-Schwarz), -L_M <= j < L_M, L_M = 2^M.  The bound of Proposition 6.3 is
+ *   (1/4) d^2 eta_M(N) + (L/(6 pi)) d_B Theta_M T eps_N^2,     d = d_A + d_B,  |t| <= T,
+ * with eta_M(N) the largest |sin(eps_N n/4)| (full algebra) or sin^2 (chiral subalgebra) over
+ * Gamma_M, and Theta_M = ((2L_M)^-1 sum_{n in Gamma_M} |n|^6)^(1/2).  tools/make_data.py computes
+ * the same quantities in Python (recorded.json, simulation_budget); tools/check_js.mjs compares. */
+export function budgetMomenta(M, ramond) {
+  const LM = Math.pow(2, M), out = [];
+  for (let j = -LM; j < LM; j++) out.push(ramond ? j : j + 0.5);
+  return out;
+}
+export function budgetTheta(M, ramond) {
+  const ns = budgetMomenta(M, ramond);
+  return Math.sqrt(ns.reduce((s, n) => s + Math.pow(Math.abs(n), 6), 0) / ns.length);
+}
+export function budgetEta(M, N, ramond, chiral) {
+  const eps = Math.pow(2, -N) * PI;
+  let best = 0;
+  for (const n of budgetMomenta(M, ramond)) {
+    const v = Math.abs(Math.sin(0.25 * eps * n));
+    best = Math.max(best, chiral ? v * v : v);
+  }
+  return best;
+}
+export function budgetTerms(M, N, ramond, chiral, dA, dB, T) {
+  const eps = Math.pow(2, -N) * PI, d = dA + dB;
+  return { ground: 0.25 * d * d * budgetEta(M, N, ramond, chiral),
+           dynamics: dB * budgetTheta(M, ramond) * T * eps * eps / 6 };
+}
+/* least N > M at which the bound is at most rho; the register then has 2^{N+2} qubits */
+export function certifiedBudget(M, ramond, chiral, dA, dB, T, rho, Nmax = 200) {
+  for (let N = M + 1; N <= Nmax; N++) {
+    const b = budgetTerms(M, N, ramond, chiral, dA, dB, T);
+    if (b.ground + b.dynamics <= rho) return { N, qubits: Math.pow(2, N + 2), ground: b.ground, dynamics: b.dynamics };
+  }
+  return null;
+}
+
+/* --- off-diagonal Hilbert-Schmidt norm of (lattice - continuum) current mode ------------------
+ * Neveu-Schwarz sector, chirality +, momentum cutoff, L = pi: Gamma_N = {half-integers |n| < 2^N}.
+ * The transported lattice shift maps e_n (n in Gamma_N) to e_{n+k}, wrapped into Gamma_N (cyclic,
+ * eq. (284)) or deleted when n + k leaves Gamma_N (truncated, eq. (291)); it vanishes on n outside
+ * Gamma_N.  The continuum shift maps e_n to e_{n+k}.  Counted by brute force: the squared norm is
+ * the number of matrix entries of modulus one joining momenta of opposite sign. */
+export function currentOffdiagHS(N, k, truncated) {
+  const lim = Math.pow(2, N), span = lim + Math.abs(k) + 2;
+  const entries = new Map();
+  const add = (m, n, v) => { const key = m + '|' + n; entries.set(key, (entries.get(key) || 0) + v); };
+  for (let i = -span; i < span; i++) {
+    const n = i + 0.5;
+    add(n + k, n, -1);                                   // minus the continuum shift
+    if (Math.abs(n) < lim) {
+      let m = n + k;
+      if (Math.abs(m) >= lim) {
+        if (truncated) continue;
+        m = m >= lim ? m - 2 * lim : m + 2 * lim;        // cyclic wrap into Gamma_N
+      }
+      add(m, n, +1);
+    }
+  }
+  let s = 0;
+  for (const [key, v] of entries) {
+    const [m, n] = key.split('|').map(Number);
+    if (v !== 0 && Math.sign(m) !== Math.sign(n)) s += v * v;
+  }
+  return Math.sqrt(s);
+}
+
 /* --- Duhamel growth factor, v5 Lemma 4.12 ------------------------------------------ */
 export function lambdaDuhamel(sigma, k, t, CL = 1) {
   if (k === 0) return Math.abs(t);
