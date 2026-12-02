@@ -52,17 +52,28 @@ STATUS_OF = "version 5.2"
 # specialties of the AI agents that audited it, then whether the final verifier has read it; for a statement
 # unchanged since version 5, the number of independent readings by AI agents in November 2026, or "none on
 # record". "human" is entered only when the author records a reading by a person.
-# Statements of the body re-derived on 1 December 2026 by AI readers that wrote none of the text; every statement of
-# Appendices A to E was re-derived as well and is recognised by its number.
-VERIFIED = {'lem:energybound1k', 'cor:viraesac', 'lem:duhamel', 'cor:KSunitariesc', 'cor:KSconvbogc', 'hyp:energybound',
-            'thm:corapproxvir', 'thm:C', 'cor:KSconvsmeared', 'rem:corapproxvir', 'lem:KSconvc', 'thm:KSconvc', 'thm:A',
-            'rem:moeberror', 'lem:U1cur1pconv', 'thm:U1cursmearedconv', 'rem:U1curvsvira', 'cor:KSconvbog', 'prop:momrg',
-            'lem:stateconv', 'cor:stateconv', 'rem:zeromode', 'rem:normalisation', 'lem:convergence', 'cor:convergence',
-            'def:regularity', 'rem:regularityvalues', 'lem:unifmaj', 'cor:unifmaj', 'thm:KSconv', 'rem:KSconvrate',
-            'rem:duhamel1psmeared', 'lem:KSconvsmeared', 'rem:smearphase', 'thm:KSconvsmeared', 'lem:loopjackson',
+# Statements re-derived on 1 December 2026 by AI readers that wrote none of the text, listed by label: those of the
+# body in VERIFIED, those of Appendices A to E in VERIFIED_APPENDIX. A statement is shown as verified only if it is
+# listed here; nothing is recognised by its number. The sixteen statements whose text was corrected after their
+# verifier had read it (fourteen of them have a row below) are not listed: their rows in CURATED say what was read.
+VERIFIED = {'cor:viraesac', 'lem:duhamel', 'cor:KSconvbogc', 'hyp:energybound',
+            'rem:corapproxvir', 'thm:A',
+            'rem:moeberror', 'lem:U1cur1pconv', 'thm:U1cursmearedconv', 'rem:U1curvsvira', 'prop:momrg',
+            'lem:stateconv', 'rem:zeromode', 'rem:normalisation', 'lem:convergence', 'cor:convergence',
+            'def:regularity', 'rem:regularityvalues', 'lem:unifmaj', 'cor:unifmaj', 'thm:KSconv',
+            'rem:duhamel1psmeared', 'lem:KSconvsmeared', 'thm:KSconvsmeared',
             'thm:KSreconstruction',
             'thm:corapprox', 'thm:B', 'cor:corapprox', 'prop:corapproxrate', 'rem:simulationbudget', 'rem:stateapprox',
             'rem:timeerror', 'rem:conformalerror'}
+VERIFIED_APPENDIX = {'lem:fockrel', 'lem:waveletrate', 'lem:shiftsums', 'lem:kdependence', 'lem:smearedlower',
+                     'lem:PKfacts', 'lem:shatbasic', 'lem:shatdecay', 'prop:cycle', 'thm:rhoexact', 'lem:transfer',
+                     'thm:regthresholds',
+                     'lem:en-shift', 'lem:en-first', 'lem:en-higher', 'lem:en-sampling', 'lem:en-weights',
+                     'prop:en-smeared', 'lem:en-esa', 'lem:en-growth', 'rem:en-sharp',
+                     'lem:D-alias', 'thm:D-smooth', 'rem:D-sharp', 'thm:D-unitary', 'prop:D-wavelet',
+                     'prop:D-obstruction',
+                     'lem:pairvacuum', 'lem:daubfilter', 'prop:fullmixing', 'prop:waveletpairs', 'prop:unmodified',
+                     'rem:pairscope', 'lem:currentpairs'}
 
 CURATED = {
  "def:convseq": ("Convergent sequences of observables between scales", "definition", "", ""),
@@ -82,8 +93,8 @@ CURATED = {
  "cor:unifmaj": ("The majorant in the form the dominated-convergence argument needs", "proved", "majorant", "mp; audit: mp; verifier pending"),
  "def:momrg": ("The momentum-cutoff renormalization group", "definition", "", ""),
  "prop:momrg": ("It is an inductive system, commutes with charge conjugation in the Neveu-Schwarz sector only, and the Hardy projections leave its core invariant", "proved", "", "aqft; audit: aqft, qi; verifier pending"),
- "lem:stateconv": ("The lattice vacua converge with no regularity hypothesis: complex fermions in both sectors; Majorana fermions along the wavelet group, and along the momentum cutoff in Neveu-Schwarz", "proved", "alias", "aqft; audit: aqft, qi; verifier pending"),
- "cor:stateconv": ("The scaling limit of the lattice vacua, with the rate", "proved", "alias", "aqft; audit: aqft, qi; verifier pending"),
+ "lem:stateconv": ("The lattice vacua converge with no regularity hypothesis: complex fermions in both sectors; Majorana fermions along the wavelet group, and along the momentum cutoff in Neveu-Schwarz", "proved", "alias", "aqft; audit: aqft, qi; verifier pending (the verifier did not re-derive Steps 1 to 4 in full)"),
+ "cor:stateconv": ("The scaling limit of the lattice vacua, with the rate", "proved", "alias", "aqft; audit: aqft, qi; independent verifier; correction re-read"),
  "rem:zeromode": ("The massless Ramond zero mode, where the limit is convention-dependent", "proved", "", "aqft; audit: aqft, qi; verifier pending"),
  "rem:stateconv": ("One argument covers both renormalization groups", "proved", "", "1 reading"),
  "rem:staterate": ("Where the rate comes from, and why a supremum over the aliasing class would not be small", "proved", "alias", "1 reading"),
@@ -94,27 +105,27 @@ CURATED = {
  "cor:viraesa": ("Analytic vectors, with radius 1/abs(k) uniform in the basis vector", "proved", "radius", "none on record"),
  "rem:impcond": ("The Majorana implementability condition", "proved", "", "none on record"),
  "lem:KSconv": ("Wavelet route, one particle: convergence on the whole domain, not just a core", "proved", "rates", "mp; audit: mp; verifier pending"),
- "rem:KSconvrate": ("The sharp rate in the Sobolev scale, with a matching lower bound at the Brillouin-zone edge", "proved", "rates", "mp; audit: mp; verifier pending"),
+ "rem:KSconvrate": ("The sharp rate in the Sobolev scale, with a matching lower bound at the Brillouin-zone edge", "proved", "rates", "mp; audit: mp; independent verifier; correction re-read"),
  "thm:KSconv": ("Convergence of the approximants in the Fock representation (c = 0), with a rate (by Lemma {{lem:fockrel}})", "proved", "rates", "mp; audit: mp; verifier pending"),
- "cor:KSconvbog": ("The one-particle Bogoliubov transformations, made quantitative", "proved", "duhamel", "aqft; audit: aqft; verifier pending"),
+ "cor:KSconvbog": ("The one-particle Bogoliubov transformations, made quantitative", "proved", "duhamel", "aqft; audit: aqft; independent verifier; correction re-read"),
  "rem:KSunitaryconv": ("The estimate for multinomials in the creation and annihilation operators", "proved", "", "none on record"),
  "lem:duhamel1p": ("One-particle energy growth and Duhamel: linear in t at k = 0, exponential otherwise", "proved", "duhamel", "mp; audit: mp; verifier pending"),
  "rem:duhamel1psmeared": ("The same for smeared generators, with the order of the constant and the condition on K stated", "proved", "duhamel", "mp; audit: mp; verifier pending"),
  "cor:KSderivationconv": ("The derivations, with no t-dependence at all", "proved", "duhamel", "aqft; audit: aqft; verifier pending"),
- "lem:KSconvc": ("Momentum-cutoff route, one particle: the sharp rate, with no regularity of the scaling function", "proved", "rates", "mp; audit: mp; verifier pending"),
- "thm:KSconvc": ("Convergence in the positive-energy representations, Theorem {{thm:A}}: the boundary-truncated chiral compressions ({{eq:latvirachi1pmommod}}) along the momentum cutoff, with a rate; complex fermions in both sectors, Majorana in Neveu-Schwarz. The unmodified compressions displace the vacuum; the full approximants and the wavelet transport diverge (Appendix {{app:pairblocks}})", "proved", "rates", "aqft, mp; audit: cqft, aqft, mp; verifier pending"),
- "lem:energybound1k": ("The energy bound at fixed mode, with a constant of order <k>^(3/2), needing no regularity; complex fermions, both sectors", "proved", "", "cqft; audit: cqft, aqft; verifier pending"),
+ "lem:KSconvc": ("Momentum-cutoff route, one particle: the sharp rate, with no regularity of the scaling function", "proved", "rates", "mp; audit: mp; independent verifier; correction re-read"),
+ "thm:KSconvc": ("Convergence in the positive-energy representations, Theorem {{thm:A}}: the boundary-truncated chiral compressions ({{eq:latvirachi1pmommod}}) along the momentum cutoff, with a rate; complex fermions in both sectors (the Ramond rate for the truncation symmetric in both indices), Majorana in Neveu-Schwarz (the rate on product vectors only). The unmodified compressions displace the vacuum; the full approximants and the wavelet transport diverge (Appendix {{app:pairblocks}})", "proved", "rates", "aqft, mp; audit: cqft, aqft, mp; independent verifier; correction re-read (its Majorana estimate read, not re-derived)"),
+ "lem:energybound1k": ("The energy bound at fixed mode, with a constant of order <k>^(3/2), needing no regularity; complex fermions, both sectors", "proved", "", "cqft; audit: cqft, aqft; independent verifier; correction re-read"),
  "cor:viraesac": ("Essential self-adjointness on every core for the conformal Hamiltonian", "proved", "", "cqft; audit: cqft, aqft; verifier pending"),
  "lem:duhamel": ("Energy growth and Duhamel in Fock space, with a constant depending on the order p", "proved", "duhamel", "cqft; audit: cqft, aqft; verifier pending"),
- "cor:KSunitariesc": ("The unitary groups, with a rate for every mode (given the rate of Theorem {{thm:KSconvc}})", "proved", "duhamel", "cqft; audit: cqft, aqft; verifier pending"),
+ "cor:KSunitariesc": ("The unitary groups, with a rate for every mode (given the rate of Theorem {{thm:KSconvc}})", "proved", "duhamel", "cqft; audit: cqft, aqft; independent verifier; correction re-read"),
  "cor:KSconvbogc": ("The Bogoliubov transformations on the momentum-cutoff route", "proved", "duhamel", "cqft; audit: cqft, aqft; verifier pending"),
  "rem:moeberror": ("The Moebius generators: their pair blocks vanish along the momentum cutoff and diverge along the wavelet renormalization group", "proved", "", "aqft; audit: cqft, aqft; verifier pending"),
  "lem:KSconvsmeared": ("The smeared approximants: uniform bound, domain and rate", "proved", "rates", "mp; audit: mp, cqft; verifier pending"),
- "rem:smearphase": ("The smearing error is a pure phase; re-centring gains a full order from K = 11 on and less at K = 7, 8; K = 9, 10 open", "partial", "phase", "mp; audit: mp; verifier pending"),
+ "rem:smearphase": ("The smearing error is a pure phase; re-centring gains a full order from K = 11 on and less at K = 7, 8; K = 9, 10 open", "partial", "phase", "mp; audit: mp; independent verifier; correction re-read"),
  "thm:KSconvsmeared": ("Convergence of the smeared approximants, with a rate; its rate needs K >= 7", "proved", "phase", "mp; audit: mp; verifier pending"),
- "cor:KSconvsmeared": ("The smeared unitaries: proved for K >= 9; for 5 <= K <= 8 conditional on a cited self-adjointness result; open for K = 4", "partial", "", "cqft; audit: cqft, aqft, qi; verifier pending"),
+ "cor:KSconvsmeared": ("The smeared unitaries: proved for K >= 9; for 5 <= K <= 8 conditional on a cited self-adjointness result; open for K = 4", "partial", "", "cqft; audit: cqft, aqft, qi; independent verifier; correction re-read"),
  "rem:KSconvsmeared": ("Lifting the restriction to basic sequences", "proved", "jackson", "none on record"),
- "lem:loopjackson": ("A Jackson estimate for the loop renormalization group; the aliasing term is of order K - m", "proved", "jackson", "mp; audit: mp; verifier pending"),
+ "lem:loopjackson": ("A Jackson estimate for the loop renormalization group; the aliasing term is of order K - m", "proved", "jackson", "mp; audit: mp; independent verifier; correction re-read"),
  "thm:KSreconstruction": ("Reconstruction for every smooth loop, not only basic sequences, with its thresholds on K", "proved", "jackson", "mp; audit: mp; verifier pending"),
  "rem:reconstructionrate": ("The two-scale rate", "proved", "jackson", "mp; audit: mp; verifier pending"),
  "cor:KSconvbogsmeared": ("The smeared Bogoliubov transformations along the momentum cutoff, for K >= 5 (hypothesis and proof added on 1 December 2026)", "proved", "duhamel", "supervising session; audit: verifier (1 Dec 2026)"),
@@ -123,18 +134,18 @@ CURATED = {
  "rem:stateapprox": ("Simulating the theory: what the scale and the resolution mean in qubits", "proved", "budget", "qi; no audit; verifier pending"),
  "rem:timeerror": ("The error of the time evolution, linear in abs(t) at zero mode", "proved", "duhamel", "qi; no audit; verifier pending"),
  "rem:conformalerror": ("The error for nonzero modes, on analytic vectors", "proved", "radius", "qi; no audit; verifier pending"),
- "lem:U1cur1pconv": ("The truncated current is exact on the bulk and its off-diagonal blocks vanish identically", "proved", "current", "1 reading"),
+ "lem:U1cur1pconv": ("The truncated current is exact on the bulk and its off-diagonal blocks vanish identically", "proved", "current", "1 reading; independent verifier"),
  "thm:U1cursmearedconv": ("Convergence of the smeared U(1) current in the Neveu-Schwarz sector along the momentum cutoff: the truncated current, Daubechies order K >= 2, with a proved rate; the cyclic current of the published version fails at the vacuum", "proved", "current", "aqft; audit: mp, aqft; verifier pending"),
  "rem:U1curvsvira": ("Four ways the current is better behaved than the Virasoro generators", "proved", "current", "aqft; audit: mp, aqft; verifier pending"),
  "thm:corapprox": ("Convergence of the fermion correlation functions under unitary groups, Theorem {{thm:B}}: Koo-Saleur approximants along both routes, smeared ones along the momentum cutoff, current modes in Neveu-Schwarz along the momentum cutoff", "proved", "budget", "qi; no audit; verifier pending"),
  "cor:corapprox": ("The same for a wider class of observables", "proved", "", "qi; no audit; verifier pending"),
  "prop:corapproxrate": ("The explicit error bound for the chiral time evolution along the momentum cutoff", "proved", "budget", "qi; audit: mp; verifier pending"),
  "rem:simulationbudget": ("The error budget: what Proposition {{prop:corapproxrate}} certifies, a sufficient register size, and what is open", "proved", "budget", "qi; audit: mp; verifier pending"),
- "thm:corapproxvir": ("Convergence of the Virasoro correlation functions, Theorem {{thm:C}}: proved for smooth smearing along the momentum cutoff (both sectors, every n, rate eps_N^2; exponentiated form). For Daubechies smearing, Neveu-Schwarz only: exponentiated form for K >= 9 (5 <= K <= 8 conditional), n = 2 for K >= 4; for n >= 3 the published form is ill-posed (Appendix {{app:theoremC}})", "partial", "budget", "cqft; audit: cqft, aqft, qi; verifier pending"),
+ "thm:corapproxvir": ("Convergence of the Virasoro correlation functions, Theorem {{thm:C}}: proved for smooth smearing along the momentum cutoff (both sectors, every n, rate eps_N^2; exponentiated form). For Daubechies smearing, Neveu-Schwarz only: exponentiated form for K >= 9 (5 <= K <= 8 conditional), n = 2 for K >= 4; for n >= 3 the published form is ill-posed (Appendix {{app:theoremC}})", "partial", "budget", "cqft; audit: cqft, aqft, qi; independent verifier; correction re-read"),
  "hyp:energybound": ("The scale-uniform energy bound for smeared approximants, under 3/2-regularity (K >= 4), every M", "proved", "", "cqft; audit: cqft, aqft; verifier pending"),
  "rem:corapproxvir": ("Mixed correlation functions with exponentiated Virasoro insertions; polynomial insertions are not treated", "proved", "", "cqft; audit: cqft, aqft, qi; verifier pending"),
- "lem:fockrel": ("Relative bounds for second quantisation: the number-preserving part by dGamma(A), the pair parts by Hilbert-Schmidt norms", "proved", "", "mp; audit: mp; verifier pending"),
- "lem:waveletrate": ("One-particle rate on the wavelet route, with no Sobolev hypothesis", "proved", "rates", "mp; audit: mp; verifier pending"),
+ "lem:fockrel": ("Relative bounds for second quantisation: the number-preserving part by dGamma(A), the pair parts by Hilbert-Schmidt norms", "proved", "", "mp; audit: mp; verifier pending (not the self-dual sentences of (b), (c))"),
+ "lem:waveletrate": ("One-particle rate on the wavelet route, with no Sobolev hypothesis", "proved", "rates", "mp; audit: mp; verifier pending (not the clause on r and iota)"),
  "lem:shiftsums": ("Sums of weighted shifts", "proved", "", "mp; audit: mp; verifier pending"),
  "lem:kdependence": ("Explicit dependence of the constants on the mode k", "proved", "", "mp; audit: mp; verifier pending"),
  "lem:smearedlower": ("Lower bounds for the smeared error, which limit what re-centring gains", "proved", "phase", "mp; audit: mp; verifier pending"),
@@ -144,9 +155,9 @@ CURATED = {
  "prop:cycle": ("The cycle {2pi/3, 4pi/3} bounds the Sobolev exponent from above", "proved", "ladder", "mp; audit: mp; verifier pending"),
  "thm:rhoexact": ("The pointwise exponent in closed form, for every K", "proved", "ladder", "mp; audit: mp; verifier pending"),
  "lem:transfer": ("The transfer operator and its action", "proved", "ladder", "mp; audit: mp; verifier pending"),
- "prop:transferbounds": ("Transfer-operator bounds: the certificates", "proved", "ladder", "mp; audit: mp; verifier pending"),
+ "prop:transferbounds": ("Transfer-operator bounds: the certificates", "proved", "ladder", "mp; audit: mp; independent verifier; correction re-read"),
  "thm:regthresholds": ("The regularity thresholds for every K, and sigma_2 = 1, sigma_3 = 3 - log_2 3", "proved", "ladder", "mp; audit: mp; verifier pending"),
- "rem:regcertificates": ("How the certificates are computed, in exact arithmetic (numerics/os_check20.py, os_check21.py)", "proved", "ladder", "mp; audit: mp; verifier pending"),
+ "rem:regcertificates": ("How the certificates are computed, in exact arithmetic (numerics/os_check20.py, os_check21.py)", "proved", "ladder", "mp; audit: mp; independent verifier; correction re-read (an imprecision found, see the status page)"),
  "def:en-shift": ("Weighted shifts", "definition", "", ""),
  "lem:en-shift": ("One-particle constants of the shifts, and the exact energy shift", "proved", "", "cqft; audit: cqft, aqft; verifier pending"),
  "lem:en-first": ("First-order energy bounds", "proved", "", "cqft; audit: cqft, aqft; verifier pending"),
@@ -158,7 +169,7 @@ CURATED = {
  "lem:en-growth": ("Energy growth along the flow, with the regularisation written out", "proved", "", "cqft; audit: cqft, aqft; verifier pending"),
  "rem:en-sharp": ("Sharpness: among others, the failure of the uniform bound at K = 3", "proved", "", "cqft; audit: cqft, aqft; verifier pending"),
  "lem:D-alias": ("Aliasing and tails of smooth smearing functions on the lattice", "proved", "", "cqft; audit: cqft, aqft, qi; verifier pending"),
- "lem:D-generror": ("The generator error on vectors of finite energy", "proved", "", "cqft; audit: cqft, aqft, qi; verifier pending"),
+ "lem:D-generror": ("The generator error on vectors of finite energy", "proved", "", "cqft; audit: cqft, aqft, qi; independent verifier; correction re-read"),
  "thm:D-smooth": ("Polynomial correlation functions, smooth smearing: convergence at the rate eps_N^2", "proved", "", "cqft; audit: cqft, aqft, qi; verifier pending"),
  "rem:D-sharp": ("The exponent 2 is attained", "proved", "", "cqft; audit: cqft, aqft, qi; verifier pending"),
  "thm:D-unitary": ("Exponentiated correlation functions, smooth smearing", "proved", "", "cqft; audit: cqft, aqft, qi; verifier pending"),
@@ -277,6 +288,10 @@ def main():
     appendix_titles = {v[0]: plain(v[2]) for k, v in numbers.items()
                        if k.startswith("app:") and re.match(r"^[A-Z]$", v[0])}
     v5 = {k: v for k, v in v5.items() if section_key(v[0])[0] == 1 or section_key(v[0])[1] in SECTIONS}
+    unknown = sorted(VERIFIED_APPENDIX - set(v5))
+    if unknown:
+        sys.exit("build_reference.py: VERIFIED_APPENDIX names labels that are no statements of the aux: %s"
+                 % ", ".join(unknown))
     missing = sorted(set(v5) - set(CURATED))
     extra = sorted(set(CURATED) - set(v5))
     if missing or extra:
@@ -292,7 +307,7 @@ def main():
     for lab, (num, page, title) in sorted(v5.items(), key=lambda kv: (section_key(kv[1][0]), int(kv[1][0].split(".")[1]))):
         if lab in CURATED:
             desc, status, widget, checked = CURATED[lab]
-            if lab in VERIFIED or re.match(r"^[A-E]\.", num):
+            if lab in VERIFIED or lab in VERIFIED_APPENDIX:
                 checked = checked.replace("verifier pending", "independent verifier")
             desc = substitute(desc, numbers)
         else:
@@ -331,7 +346,11 @@ def main():
           "that wrote it (*mp* mathematical physics, *cqft* constructive QFT, *aqft* algebraic QFT, *qi* quantum",
           "information), then the specialties of the AI agents that audited it, then *independent verifier* if a",
           "further AI reader that wrote none of the text re-derived it on 1 December 2026, and *verifier pending*",
-          "if not. For a statement unchanged since version 5: the number of independent readings by AI",
+          "if not; a parenthesis names what that reader did not re-derive."
+          " *Independent verifier; correction re-read*: a small correction was applied to the statement or its proof"
+          " on 1 December 2026 after that reading, and a further AI reader checked the corrected passage on"
+          " 2 December 2026.",
+          "For a statement unchanged since version 5: the number of independent readings by AI",
           "agents in November 2026, or *none on record*. *human* is entered only when the author records a",
           "reading by a person. The last column links to the widget on the interactive page that lets you vary",
           "the parameters.", ""]

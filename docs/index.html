@@ -19,10 +19,13 @@
      no third-party script is loaded, and the last section lets you check the computation against the
      values produced with numpy.</p>
   <p><strong>Version 5.2.</strong> The simulation-budget readout and the regularity ladder show what
-     version 5.2 proves (Proposition 6.3; Theorem B.8). The widgets on the currents, the rates, the Duhamel
-     bound and the multiplicity were checked against version 5.2; the other widgets illustrate version 5 and
-     have not been checked against version 5.2. The <a href="reference/status.html">status page</a> says what
-     each result claims and what remains open.</p>
+     version 5.2 proves (Proposition 6.3; Theorem B.8). The widgets on the currents, the rates and the
+     multiplicity were checked against version 5.2. The Duhamel widget was not: it computes its growth constant
+     with &radic;(1&nbsp;+&nbsp;k<sup>2</sup>) where Lemma 4.12 has 1&nbsp;+&nbsp;(L/&pi;)|k|, so at L&nbsp;=&nbsp;&pi; it
+     shows a smaller constant than the lemma states. The discrepancy widget draws the rate of Remark 4.2 with
+     recorded constants; it illustrates that rate and computes nothing. The other widgets illustrate version 5 and have
+     not been checked against version 5.2. The <a href="reference/status.html">status page</a> says what each
+     result claims, what remains open and which defects of version 5.2 are known.</p>
   <p id="status">loading&hellip;</p>
 </header>
 <div class="layout">

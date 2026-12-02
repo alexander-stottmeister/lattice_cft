@@ -205,6 +205,8 @@ this and replaces the theorem by a statement that holds.
 - **The disposition of the revision is not settled.** Whether it becomes a corrigendum, an arXiv
   replacement or a separate follow-up paper has not been decided.
 - **Nothing here has been refereed.**
+- **2 December 2026:** the status page and the index of results were corrected; the manuscript is unchanged. The status
+  page now lists the known defects of version 5.2.
 - Open, and said in the text where it arises: Majorana fermions in the Ramond sector along the
   momentum cutoff; Theorem C for smearing functions only as regular as the scaling function, in its
   exponentiated form at K = 4 and in the Ramond sector, and for three or more insertions below the proved obstruction; the gain of

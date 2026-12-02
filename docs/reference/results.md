@@ -19,7 +19,8 @@ version 5.2; [status.md](status.md) gives the reasons. Status words:
 that wrote it (*mp* mathematical physics, *cqft* constructive QFT, *aqft* algebraic QFT, *qi* quantum
 information), then the specialties of the AI agents that audited it, then *independent verifier* if a
 further AI reader that wrote none of the text re-derived it on 1 December 2026, and *verifier pending*
-if not. For a statement unchanged since version 5: the number of independent readings by AI
+if not; a parenthesis names what that reader did not re-derive. *Independent verifier; correction re-read*: a small correction was applied to the statement or its proof on 1 December 2026 after that reading, and a further AI reader checked the corrected passage on 2 December 2026.
+For a statement unchanged since version 5: the number of independent readings by AI
 agents in November 2026, or *none on record*. *human* is entered only when the author records a
 reading by a person. The last column links to the widget on the interactive page that lets you vary
 the parameters.
@@ -45,8 +46,8 @@ the parameters.
 | **Corollary 3.15** | [p. 36](../pdf/free_fermion_cft_v5.pdf#page=36) | The majorant in the form the dominated-convergence argument needs | proved | mp; audit: mp; independent verifier | yes | [majorant](../index.html#majorant) |
 | **Definition 3.16** | [p. 37](../pdf/free_fermion_cft_v5.pdf#page=37) | The momentum-cutoff renormalization group | definition |  |  |  |
 | **Proposition 3.17** | [p. 37](../pdf/free_fermion_cft_v5.pdf#page=37) | It is an inductive system, commutes with charge conjugation in the Neveu-Schwarz sector only, and the Hardy projections leave its core invariant | proved | aqft; audit: aqft, qi; independent verifier |  |  |
-| **Lemma 3.18** | [p. 40](../pdf/free_fermion_cft_v5.pdf#page=40) | The lattice vacua converge with no regularity hypothesis: complex fermions in both sectors; Majorana fermions along the wavelet group, and along the momentum cutoff in Neveu-Schwarz | proved | aqft; audit: aqft, qi; independent verifier |  | [alias](../index.html#alias) |
-| **Corollary 3.19** | [p. 43](../pdf/free_fermion_cft_v5.pdf#page=43) | The scaling limit of the lattice vacua, with the rate | proved | aqft; audit: aqft, qi; independent verifier |  | [alias](../index.html#alias) |
+| **Lemma 3.18** | [p. 40](../pdf/free_fermion_cft_v5.pdf#page=40) | The lattice vacua converge with no regularity hypothesis: complex fermions in both sectors; Majorana fermions along the wavelet group, and along the momentum cutoff in Neveu-Schwarz | proved | aqft; audit: aqft, qi; independent verifier (the verifier did not re-derive Steps 1 to 4 in full) |  | [alias](../index.html#alias) |
+| **Corollary 3.19** | [p. 43](../pdf/free_fermion_cft_v5.pdf#page=43) | The scaling limit of the lattice vacua, with the rate | proved | aqft; audit: aqft, qi; independent verifier; correction re-read |  | [alias](../index.html#alias) |
 | **Remark 3.20** | [p. 44](../pdf/free_fermion_cft_v5.pdf#page=44) | The massless Ramond zero mode, where the limit is convention-dependent | proved | aqft; audit: aqft, qi; independent verifier | yes |  |
 | **Remark 3.21** | [p. 45](../pdf/free_fermion_cft_v5.pdf#page=45) | One argument covers both renormalization groups | proved | 1 reading |  |  |
 | **Remark 3.22** | [p. 46](../pdf/free_fermion_cft_v5.pdf#page=46) | Where the rate comes from, and why a supremum over the aliasing class would not be small | proved | 1 reading | yes | [alias](../index.html#alias) |
@@ -62,27 +63,27 @@ the parameters.
 | **Corollary 4.5** | [p. 61](../pdf/free_fermion_cft_v5.pdf#page=61) | Analytic vectors, with radius 1/abs(k) uniform in the basis vector | proved | none on record |  | [radius](../index.html#radius) |
 | **Remark 4.6** | [p. 61](../pdf/free_fermion_cft_v5.pdf#page=61) | The Majorana implementability condition | proved | none on record |  |  |
 | **Lemma 4.7** | [p. 62](../pdf/free_fermion_cft_v5.pdf#page=62) | Wavelet route, one particle: convergence on the whole domain, not just a core | proved | mp; audit: mp; verifier pending |  | [rates](../index.html#rates) |
-| **Remark 4.8** | [p. 65](../pdf/free_fermion_cft_v5.pdf#page=65) | The sharp rate in the Sobolev scale, with a matching lower bound at the Brillouin-zone edge | proved | mp; audit: mp; independent verifier | yes | [rates](../index.html#rates) |
+| **Remark 4.8** | [p. 65](../pdf/free_fermion_cft_v5.pdf#page=65) | The sharp rate in the Sobolev scale, with a matching lower bound at the Brillouin-zone edge | proved | mp; audit: mp; independent verifier; correction re-read | yes | [rates](../index.html#rates) |
 | **Theorem 4.9** | [p. 65](../pdf/free_fermion_cft_v5.pdf#page=65) | Convergence of the approximants in the Fock representation (c = 0), with a rate (by Lemma A.1) | proved | mp; audit: mp; independent verifier |  | [rates](../index.html#rates) |
-| **Corollary 4.10** | [p. 66](../pdf/free_fermion_cft_v5.pdf#page=66) | The one-particle Bogoliubov transformations, made quantitative | proved | aqft; audit: aqft; independent verifier |  | [duhamel](../index.html#duhamel) |
+| **Corollary 4.10** | [p. 66](../pdf/free_fermion_cft_v5.pdf#page=66) | The one-particle Bogoliubov transformations, made quantitative | proved | aqft; audit: aqft; independent verifier; correction re-read |  | [duhamel](../index.html#duhamel) |
 | **Remark 4.11** | [p. 67](../pdf/free_fermion_cft_v5.pdf#page=67) | The estimate for multinomials in the creation and annihilation operators | proved | none on record |  |  |
 | **Lemma 4.12** | [p. 67](../pdf/free_fermion_cft_v5.pdf#page=67) | One-particle energy growth and Duhamel: linear in t at k = 0, exponential otherwise | proved | mp; audit: mp; verifier pending | yes | [duhamel](../index.html#duhamel) |
 | **Remark 4.13** | [p. 69](../pdf/free_fermion_cft_v5.pdf#page=69) | The same for smeared generators, with the order of the constant and the condition on K stated | proved | mp; audit: mp; independent verifier | yes | [duhamel](../index.html#duhamel) |
 | **Corollary 4.14** | [p. 69](../pdf/free_fermion_cft_v5.pdf#page=69) | The derivations, with no t-dependence at all | proved | aqft; audit: aqft; verifier pending |  | [duhamel](../index.html#duhamel) |
-| **Lemma 4.15** | [p. 71](../pdf/free_fermion_cft_v5.pdf#page=71) | Momentum-cutoff route, one particle: the sharp rate, with no regularity of the scaling function | proved | mp; audit: mp; independent verifier |  | [rates](../index.html#rates) |
-| **Theorem 4.16** | [p. 73](../pdf/free_fermion_cft_v5.pdf#page=73) | Convergence in the positive-energy representations, Theorem A: the boundary-truncated chiral compressions (231) along the momentum cutoff, with a rate; complex fermions in both sectors, Majorana in Neveu-Schwarz. The unmodified compressions displace the vacuum; the full approximants and the wavelet transport diverge (Appendix E) | proved | aqft, mp; audit: cqft, aqft, mp; independent verifier |  | [rates](../index.html#rates) |
-| **Lemma 4.17** | [p. 76](../pdf/free_fermion_cft_v5.pdf#page=76) | The energy bound at fixed mode, with a constant of order <k>^(3/2), needing no regularity; complex fermions, both sectors | proved | cqft; audit: cqft, aqft; independent verifier | yes |  |
+| **Lemma 4.15** | [p. 71](../pdf/free_fermion_cft_v5.pdf#page=71) | Momentum-cutoff route, one particle: the sharp rate, with no regularity of the scaling function | proved | mp; audit: mp; independent verifier; correction re-read |  | [rates](../index.html#rates) |
+| **Theorem 4.16** | [p. 73](../pdf/free_fermion_cft_v5.pdf#page=73) | Convergence in the positive-energy representations, Theorem A: the boundary-truncated chiral compressions (231) along the momentum cutoff, with a rate; complex fermions in both sectors (the Ramond rate for the truncation symmetric in both indices), Majorana in Neveu-Schwarz (the rate on product vectors only). The unmodified compressions displace the vacuum; the full approximants and the wavelet transport diverge (Appendix E) | proved | aqft, mp; audit: cqft, aqft, mp; independent verifier; correction re-read (its Majorana estimate read, not re-derived) |  | [rates](../index.html#rates) |
+| **Lemma 4.17** | [p. 76](../pdf/free_fermion_cft_v5.pdf#page=76) | The energy bound at fixed mode, with a constant of order <k>^(3/2), needing no regularity; complex fermions, both sectors | proved | cqft; audit: cqft, aqft; independent verifier; correction re-read | yes |  |
 | **Corollary 4.18** | [p. 77](../pdf/free_fermion_cft_v5.pdf#page=77) | Essential self-adjointness on every core for the conformal Hamiltonian | proved | cqft; audit: cqft, aqft; independent verifier | yes |  |
 | **Lemma 4.19** | [p. 77](../pdf/free_fermion_cft_v5.pdf#page=77) | Energy growth and Duhamel in Fock space, with a constant depending on the order p | proved | cqft; audit: cqft, aqft; independent verifier | yes | [duhamel](../index.html#duhamel) |
-| **Corollary 4.20** | [p. 78](../pdf/free_fermion_cft_v5.pdf#page=78) | The unitary groups, with a rate for every mode (given the rate of Theorem 4.16) | proved | cqft; audit: cqft, aqft; independent verifier |  | [duhamel](../index.html#duhamel) |
+| **Corollary 4.20** | [p. 78](../pdf/free_fermion_cft_v5.pdf#page=78) | The unitary groups, with a rate for every mode (given the rate of Theorem 4.16) | proved | cqft; audit: cqft, aqft; independent verifier; correction re-read |  | [duhamel](../index.html#duhamel) |
 | **Corollary 4.21** | [p. 79](../pdf/free_fermion_cft_v5.pdf#page=79) | The Bogoliubov transformations on the momentum-cutoff route | proved | cqft; audit: cqft, aqft; independent verifier |  | [duhamel](../index.html#duhamel) |
 | **Remark 4.22** | [p. 80](../pdf/free_fermion_cft_v5.pdf#page=80) | The Moebius generators: their pair blocks vanish along the momentum cutoff and diverge along the wavelet renormalization group | proved | aqft; audit: cqft, aqft; independent verifier |  |  |
 | **Lemma 4.23** | [p. 81](../pdf/free_fermion_cft_v5.pdf#page=81) | The smeared approximants: uniform bound, domain and rate | proved | mp; audit: mp, cqft; independent verifier |  | [rates](../index.html#rates) |
-| **Remark 4.24** | [p. 83](../pdf/free_fermion_cft_v5.pdf#page=83) | The smearing error is a pure phase; re-centring gains a full order from K = 11 on and less at K = 7, 8; K = 9, 10 open | partial | mp; audit: mp; independent verifier | yes | [phase](../index.html#phase) |
+| **Remark 4.24** | [p. 83](../pdf/free_fermion_cft_v5.pdf#page=83) | The smearing error is a pure phase; re-centring gains a full order from K = 11 on and less at K = 7, 8; K = 9, 10 open | partial | mp; audit: mp; independent verifier; correction re-read | yes | [phase](../index.html#phase) |
 | **Theorem 4.25** | [p. 84](../pdf/free_fermion_cft_v5.pdf#page=84) | Convergence of the smeared approximants, with a rate; its rate needs K >= 7 | proved | mp; audit: mp; independent verifier |  | [phase](../index.html#phase) |
-| **Corollary 4.26** | [p. 85](../pdf/free_fermion_cft_v5.pdf#page=85) | The smeared unitaries: proved for K >= 9; for 5 <= K <= 8 conditional on a cited self-adjointness result; open for K = 4 | partial | cqft; audit: cqft, aqft, qi; independent verifier |  |  |
+| **Corollary 4.26** | [p. 85](../pdf/free_fermion_cft_v5.pdf#page=85) | The smeared unitaries: proved for K >= 9; for 5 <= K <= 8 conditional on a cited self-adjointness result; open for K = 4 | partial | cqft; audit: cqft, aqft, qi; independent verifier; correction re-read |  |  |
 | **Remark 4.27** | [p. 86](../pdf/free_fermion_cft_v5.pdf#page=86) | Lifting the restriction to basic sequences | proved | none on record |  | [jackson](../index.html#jackson) |
-| **Lemma 4.28** | [p. 86](../pdf/free_fermion_cft_v5.pdf#page=86) | A Jackson estimate for the loop renormalization group; the aliasing term is of order K - m | proved | mp; audit: mp; independent verifier | yes | [jackson](../index.html#jackson) |
+| **Lemma 4.28** | [p. 86](../pdf/free_fermion_cft_v5.pdf#page=86) | A Jackson estimate for the loop renormalization group; the aliasing term is of order K - m | proved | mp; audit: mp; independent verifier; correction re-read | yes | [jackson](../index.html#jackson) |
 | **Theorem 4.29** | [p. 87](../pdf/free_fermion_cft_v5.pdf#page=87) | Reconstruction for every smooth loop, not only basic sequences, with its thresholds on K | proved | mp; audit: mp; independent verifier | yes | [jackson](../index.html#jackson) |
 | **Remark 4.30** | [p. 88](../pdf/free_fermion_cft_v5.pdf#page=88) | The two-scale rate | proved | mp; audit: mp; verifier pending | yes | [jackson](../index.html#jackson) |
 | **Corollary 4.31** | [p. 88](../pdf/free_fermion_cft_v5.pdf#page=88) | The smeared Bogoliubov transformations along the momentum cutoff, for K >= 5 (hypothesis and proof added on 1 December 2026) | proved | supervising session; audit: verifier (1 Dec 2026) |  | [duhamel](../index.html#duhamel) |
@@ -96,7 +97,7 @@ the parameters.
 
 | statement | page | what it says | status | checked by | new | explore |
 |---|---|---|---|---|---|---|
-| **Lemma 5.1** | [p. 99](../pdf/free_fermion_cft_v5.pdf#page=99) | The truncated current is exact on the bulk and its off-diagonal blocks vanish identically | proved | 1 reading | yes | [current](../index.html#current) |
+| **Lemma 5.1** | [p. 99](../pdf/free_fermion_cft_v5.pdf#page=99) | The truncated current is exact on the bulk and its off-diagonal blocks vanish identically | proved | 1 reading; independent verifier | yes | [current](../index.html#current) |
 | **Theorem 5.2** | [p. 99](../pdf/free_fermion_cft_v5.pdf#page=99) | Convergence of the smeared U(1) current in the Neveu-Schwarz sector along the momentum cutoff: the truncated current, Daubechies order K >= 2, with a proved rate; the cyclic current of the published version fails at the vacuum | proved | aqft; audit: mp, aqft; independent verifier |  | [current](../index.html#current) |
 | **Remark 5.3** | [p. 100](../pdf/free_fermion_cft_v5.pdf#page=100) | Four ways the current is better behaved than the Virasoro generators | proved | aqft; audit: mp, aqft; independent verifier | yes | [current](../index.html#current) |
 
@@ -108,7 +109,7 @@ the parameters.
 | **Corollary 6.2** | [p. 104](../pdf/free_fermion_cft_v5.pdf#page=104) | The same for a wider class of observables | proved | qi; no audit; independent verifier |  |  |
 | **Proposition 6.3** | [p. 105](../pdf/free_fermion_cft_v5.pdf#page=105) | The explicit error bound for the chiral time evolution along the momentum cutoff | proved | qi; audit: mp; independent verifier | yes | [budget](../index.html#budget) |
 | **Remark 6.4** | [p. 108](../pdf/free_fermion_cft_v5.pdf#page=108) | The error budget: what Proposition 6.3 certifies, a sufficient register size, and what is open | proved | qi; audit: mp; independent verifier | yes | [budget](../index.html#budget) |
-| **Theorem 6.5** | [p. 111](../pdf/free_fermion_cft_v5.pdf#page=111) | Convergence of the Virasoro correlation functions, Theorem C: proved for smooth smearing along the momentum cutoff (both sectors, every n, rate eps_N^2; exponentiated form). For Daubechies smearing, Neveu-Schwarz only: exponentiated form for K >= 9 (5 <= K <= 8 conditional), n = 2 for K >= 4; for n >= 3 the published form is ill-posed (Appendix D) | partial | cqft; audit: cqft, aqft, qi; independent verifier |  | [budget](../index.html#budget) |
+| **Theorem 6.5** | [p. 111](../pdf/free_fermion_cft_v5.pdf#page=111) | Convergence of the Virasoro correlation functions, Theorem C: proved for smooth smearing along the momentum cutoff (both sectors, every n, rate eps_N^2; exponentiated form). For Daubechies smearing, Neveu-Schwarz only: exponentiated form for K >= 9 (5 <= K <= 8 conditional), n = 2 for K >= 4; for n >= 3 the published form is ill-posed (Appendix D) | partial | cqft; audit: cqft, aqft, qi; independent verifier; correction re-read |  | [budget](../index.html#budget) |
 | **Proposition 6.6** | [p. 113](../pdf/free_fermion_cft_v5.pdf#page=113) | The scale-uniform energy bound for smeared approximants, under 3/2-regularity (K >= 4), every M | proved | cqft; audit: cqft, aqft; independent verifier | yes |  |
 | **Remark 6.7** | [p. 114](../pdf/free_fermion_cft_v5.pdf#page=114) | Mixed correlation functions with exponentiated Virasoro insertions; polynomial insertions are not treated | proved | cqft; audit: cqft, aqft, qi; independent verifier |  |  |
 
@@ -116,8 +117,8 @@ the parameters.
 
 | statement | page | what it says | status | checked by | new | explore |
 |---|---|---|---|---|---|---|
-| **Lemma A.1** | [p. 115](../pdf/free_fermion_cft_v5.pdf#page=115) | Relative bounds for second quantisation: the number-preserving part by dGamma(A), the pair parts by Hilbert-Schmidt norms | proved | mp; audit: mp; independent verifier | yes |  |
-| **Lemma A.2** | [p. 120](../pdf/free_fermion_cft_v5.pdf#page=120) | One-particle rate on the wavelet route, with no Sobolev hypothesis | proved | mp; audit: mp; independent verifier | yes | [rates](../index.html#rates) |
+| **Lemma A.1** | [p. 115](../pdf/free_fermion_cft_v5.pdf#page=115) | Relative bounds for second quantisation: the number-preserving part by dGamma(A), the pair parts by Hilbert-Schmidt norms | proved | mp; audit: mp; independent verifier (not the self-dual sentences of (b), (c)) | yes |  |
+| **Lemma A.2** | [p. 120](../pdf/free_fermion_cft_v5.pdf#page=120) | One-particle rate on the wavelet route, with no Sobolev hypothesis | proved | mp; audit: mp; independent verifier (not the clause on r and iota) | yes | [rates](../index.html#rates) |
 | **Lemma A.3** | [p. 121](../pdf/free_fermion_cft_v5.pdf#page=121) | Sums of weighted shifts | proved | mp; audit: mp; independent verifier | yes |  |
 | **Lemma A.4** | [p. 122](../pdf/free_fermion_cft_v5.pdf#page=122) | Explicit dependence of the constants on the mode k | proved | mp; audit: mp; independent verifier | yes |  |
 | **Lemma A.5** | [p. 123](../pdf/free_fermion_cft_v5.pdf#page=123) | Lower bounds for the smeared error, which limit what re-centring gains | proved | mp; audit: mp; independent verifier | yes | [phase](../index.html#phase) |
@@ -132,9 +133,9 @@ the parameters.
 | **Proposition B.4** | [p. 126](../pdf/free_fermion_cft_v5.pdf#page=126) | The cycle {2pi/3, 4pi/3} bounds the Sobolev exponent from above | proved | mp; audit: mp; independent verifier | yes | [ladder](../index.html#ladder) |
 | **Theorem B.5** | [p. 127](../pdf/free_fermion_cft_v5.pdf#page=127) | The pointwise exponent in closed form, for every K | proved | mp; audit: mp; independent verifier | yes | [ladder](../index.html#ladder) |
 | **Lemma B.6** | [p. 129](../pdf/free_fermion_cft_v5.pdf#page=129) | The transfer operator and its action | proved | mp; audit: mp; independent verifier | yes | [ladder](../index.html#ladder) |
-| **Proposition B.7** | [p. 129](../pdf/free_fermion_cft_v5.pdf#page=129) | Transfer-operator bounds: the certificates | proved | mp; audit: mp; independent verifier | yes | [ladder](../index.html#ladder) |
+| **Proposition B.7** | [p. 129](../pdf/free_fermion_cft_v5.pdf#page=129) | Transfer-operator bounds: the certificates | proved | mp; audit: mp; independent verifier; correction re-read | yes | [ladder](../index.html#ladder) |
 | **Theorem B.8** | [p. 130](../pdf/free_fermion_cft_v5.pdf#page=130) | The regularity thresholds for every K, and sigma_2 = 1, sigma_3 = 3 - log_2 3 | proved | mp; audit: mp; independent verifier | yes | [ladder](../index.html#ladder) |
-| **Remark B.9** | [p. 131](../pdf/free_fermion_cft_v5.pdf#page=131) | How the certificates are computed, in exact arithmetic (numerics/os_check20.py, os_check21.py) | proved | mp; audit: mp; independent verifier | yes | [ladder](../index.html#ladder) |
+| **Remark B.9** | [p. 131](../pdf/free_fermion_cft_v5.pdf#page=131) | How the certificates are computed, in exact arithmetic (numerics/os_check20.py, os_check21.py) | proved | mp; audit: mp; independent verifier; correction re-read (an imprecision found, see the status page) | yes | [ladder](../index.html#ladder) |
 
 ## Appendix C. Energy bounds for the Virasoro generators and their approximants
 
@@ -156,7 +157,7 @@ the parameters.
 | statement | page | what it says | status | checked by | new | explore |
 |---|---|---|---|---|---|---|
 | **Lemma D.1** | [p. 142](../pdf/free_fermion_cft_v5.pdf#page=142) | Aliasing and tails of smooth smearing functions on the lattice | proved | cqft; audit: cqft, aqft, qi; independent verifier | yes |  |
-| **Lemma D.2** | [p. 143](../pdf/free_fermion_cft_v5.pdf#page=143) | The generator error on vectors of finite energy | proved | cqft; audit: cqft, aqft, qi; independent verifier | yes |  |
+| **Lemma D.2** | [p. 143](../pdf/free_fermion_cft_v5.pdf#page=143) | The generator error on vectors of finite energy | proved | cqft; audit: cqft, aqft, qi; independent verifier; correction re-read | yes |  |
 | **Theorem D.3** | [p. 145](../pdf/free_fermion_cft_v5.pdf#page=145) | Polynomial correlation functions, smooth smearing: convergence at the rate eps_N^2 | proved | cqft; audit: cqft, aqft, qi; independent verifier | yes |  |
 | **Remark D.4** | [p. 146](../pdf/free_fermion_cft_v5.pdf#page=146) | The exponent 2 is attained | proved | cqft; audit: cqft, aqft, qi; independent verifier | yes |  |
 | **Theorem D.5** | [p. 146](../pdf/free_fermion_cft_v5.pdf#page=146) | Exponentiated correlation functions, smooth smearing | proved | cqft; audit: cqft, aqft, qi; independent verifier | yes |  |
